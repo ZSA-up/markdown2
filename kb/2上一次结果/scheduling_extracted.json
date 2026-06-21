@@ -1,0 +1,1108 @@
+{
+  "source": "output\\2\\2.md",
+  "extracted_at": "2026-06-17T09:26:20.803985",
+  "entities": [
+    {
+      "name": "Dynamic Flexible Job-shop Scheduling Problem (DFJSP)",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP|new job insertion|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "In this paper, we design an improved hybrid genetic algorithm with parallel acceleration (HFGA) for dynamic FJSP with new job insertion, which can further speed up the execution of each operator including selection, crossover, mutation and local search.",
+      "description": ""
+    },
+    {
+      "name": "HPGA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "hybrid genetic algorithm, parallel acceleration",
+      "search_mechanism": "selection, crossover, mutation, local search, local tabu search, greedy initialization",
+      "confidence": 1.0,
+      "evidence_sentence": "In this paper, we design an improved hybrid genetic algorithm with parallel acceleration (HFGA) for dynamic FJSP with new job insertion, which can further speed up the execution of each operator including selection, crossover, mutation and local search.",
+      "description": "基于并行加速的改进遗传算法，结合贪婪初始化和局部禁忌搜索"
+    },
+    {
+      "name": "Genetic Algorithm (GA)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "evolutionary algorithm",
+      "search_mechanism": "crossover, mutation, selection",
+      "confidence": 0.5,
+      "evidence_sentence": "many meta-heuristic algorithms including ant colony algorithm (ACO), particle swarm optimization (PSO), genetic algorithm (GA) and tabu search (TS), etc. have been proposed for solving FJSP.",
+      "description": ""
+    },
+    {
+      "name": "Tabu Search (TS)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "tabu search",
+      "search_mechanism": "neighborhood search, tabu list, neighborhood move; neighbourhood generation by moving operations on critical path to alternative machines, tabu list with prohibition duration based on iteration and path length, aspiration criterion",
+      "confidence": 1.0,
+      "evidence_sentence": "many meta-heuristic algorithms including ant colony algorithm (ACO), particle swarm optimization (PSO), genetic algorithm (GA) and tabu search (TS), etc. have been proposed for solving FJSP. tabu search (TS) method can be applied for some local elite individuals; Tabu search (TS) is a heuristic random search algorithm. Compared with the vanilla GA, it adds some tabu lists to the local search",
+      "description": "TS used as local optimizer within GA; Tabu search used to improve solutions from GA by exploiting critical path neighbourhood."
+    },
+    {
+      "name": "Makespan (Cmax)",
+      "type": "Objective",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Experimental results show that our proposed hybrid algorithm with parallel acceleration demonstrates quite superior performance. The experiment is only to check the quality of the solution ... makespan gap",
+      "description": "Minimization of makespan"
+    },
+    {
+      "name": "Non-standard dataset",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.0,
+      "evidence_sentence": "No standard benchmark mentioned in the paper.",
+      "description": ""
+    },
+    {
+      "name": "Dynamic Flexible Job Shop Scheduling Problem with New Job Insertions",
+      "type": "Problem",
+      "alpha_beta_gamma": "DFJSP|rj,pmtn?|Cmax",
+      "core_mechanism": "dynamic scheduling mechanism",
+      "search_mechanism": "dynamic rescheduling",
+      "confidence": 0.5,
+      "evidence_sentence": "This paper aims to propose an improved genetic algorithm with parallel acceleration (HPGA) for solving the dynamic flexible jobshop scheduling problem with new job insertions to minimizing maximum completion time i.e. makespan C_max.",
+      "description": "Classic FJSP with dynamic events: new job insertions during production"
+    },
+    {
+      "name": "Flexible Job Shop Scheduling Problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP||Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "A typical FJSP instance consists of a set of jobs J and a set of machines M. ... for minimizing the final makespan C_max.",
+      "description": "Classic static FJSP with makespan objective"
+    },
+    {
+      "name": "Genetic Algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Evolutionary Algorithm",
+      "search_mechanism": "crossover (POX), mutation (multipoint variation), selection",
+      "confidence": 1.0,
+      "evidence_sentence": "genetic algorithm (GA) as a versatile metaheuristic algorithm ... [15] used the preserving order-based crossover (POX) and multipoint variation (MPV) technique",
+      "description": "Standard GA applied to FJSP"
+    },
+    {
+      "name": "GA with greedy initialization and local TS (baseline from literature)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Evolutionary Algorithm + Tabu Search",
+      "search_mechanism": "greedy initialization (LS/GS), POX crossover, MPV mutation, TS local search",
+      "confidence": 0.8,
+      "evidence_sentence": "[9] designed a sequencing list for initial machine assignment coding by local selection (LS) ... [15] adopted a hybrid global selection (GS) and local selection (LS) method ... [15] used the preserving order-based crossover (POX) and multipoint variation (MPV) technique ... tabu search (TS) method can be applied for some local elite individuals",
+      "description": "GA enhanced with greedy initialization and tabu search, referenced from [14,15]"
+    },
+    {
+      "name": "HPGA (Improved Genetic Algorithm with Parallel Acceleration)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Evolutionary Algorithm + Tabu Search + Parallel Computing",
+      "search_mechanism": "Greedy strategy (machine workload), POX crossover, MPV mutation, TS local selection, parallel GA operators, dynamic scheduling mechanism",
+      "confidence": 1.0,
+      "evidence_sentence": "This paper aims to propose an improved genetic algorithm with parallel acceleration (HPGA) for solving the dynamic flexible jobshop scheduling problem ... a greedy strategy considering machine workload is applied ... local TS technique is taken into account ... parallelism technique for GA operators",
+      "description": "Proposed algorithm: GA with parallel acceleration, greedy initialization, TS, and dynamic scheduling for new job insertions"
+    },
+    {
+      "name": "Greedy initialization (LS/GS)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Heuristic",
+      "search_mechanism": "local selection, global selection, dispatching rules",
+      "confidence": 0.8,
+      "evidence_sentence": "[9] designed a sequencing list for initial machine assignment coding by local selection (LS) ... [15] adopted a hybrid global selection (GS) and local selection (LS) method",
+      "description": "Heuristic method for initial population generation in GA"
+    },
+    {
+      "name": "FJSP",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP||Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "our proposed hybrid genetic algorithm with parallel acceleration (HPGA) on FJSP",
+      "description": "Flexible job shop scheduling problem with makespan minimization."
+    },
+    {
+      "name": "Hybrid Genetic Algorithm with Parallel Acceleration (HPGA)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Evolutionary algorithm + Tabu search + Parallel acceleration",
+      "search_mechanism": "Crossover (POX, JBX, two-point crossover), mutation (swapping mutation, neighbourhood mutation), tournament and elite selection, tabu list with critical path neighbourhood generation, parallel computation",
+      "confidence": 1.0,
+      "evidence_sentence": "our proposed hybrid genetic algorithm with parallel acceleration (HPGA) on FJSP consists of three main modules including the parallel GA circulation, TS optimization based on critical paths of disjunctive graph and rescheduling circumstance for new job insertions",
+      "description": "Hybrid GA with Tabu search and parallel acceleration for FJSP."
+    },
+    {
+      "name": "Original GA for FJSP",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Evolutionary algorithm",
+      "search_mechanism": "Random population initialization, crossover and mutation operators (not specified in original form), simple selection",
+      "confidence": 0.5,
+      "evidence_sentence": "The population initialization of the original GA for FJSP is relatively simple [12], where the new individuals are obtained by randomly generating OS and MS strings",
+      "description": "Baseline GA without greedy initialization or TS improvement."
+    },
+    {
+      "name": "Greedy Initialization",
+      "type": "Method",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Heuristic initialization",
+      "search_mechanism": "Greedy multi-machine scheduling (G-MPS) - assign each operation to the current least loaded machine",
+      "confidence": 1.0,
+      "evidence_sentence": "we add a greedy method similar to multi-machine scheduling G-MPS algorithm to generate the MS strings of part individuals and randomly generate OS",
+      "description": "Used to generate 60% of initial population for HPGA to enhance quality and diversity."
+    },
+    {
+      "name": "Benchmark LA",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.0,
+      "evidence_sentence": "",
+      "description": "Standard benchmark series for FJSP (LA01-LA40)."
+    },
+    {
+      "name": "Benchmark TA",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.0,
+      "evidence_sentence": "",
+      "description": "Standard benchmark series for FJSP."
+    },
+    {
+      "name": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP||Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "To verify the effect of the proposed HPGA, we first solve the FJSP problem without new job insertion on a common dataset (Brandimarte MK01-MK10) listed in [15].",
+      "description": "Static FJSP without new job insertion, makespan minimization"
+    },
+    {
+      "name": "Dynamic FJSP with new job insertion",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP|new_job_insertion|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Then, in order to verify the improvement of parallel acceleration, a dynamic FJSP dataset* with new job insertion is considered in our paper.",
+      "description": "FJSP with dynamic new job insertion, makespan objective"
+    },
+    {
+      "name": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "evolutionary algorithm",
+      "search_mechanism": "crossover, mutation, tabu search neighborhood moves",
+      "confidence": 1.0,
+      "evidence_sentence": "the proposed HPGA algorithm first goes through the process of genetic algorithm with the steps of coding, population initialization and evolution, to get the next generation of population continuously.",
+      "description": "Hybrid algorithm combining GA and tabu search with parallel acceleration"
+    },
+    {
+      "name": "Vanilla GA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "evolutionary algorithm",
+      "search_mechanism": "crossover, mutation",
+      "confidence": 1.0,
+      "evidence_sentence": "The experiment is only to check the quality of the solution given by the HPGA, vanilla GA [12] and the best results [15]",
+      "description": "Standard genetic algorithm without tabu search"
+    },
+    {
+      "name": "Fork-Join Parallel",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "parallel computing",
+      "search_mechanism": "thread-level parallel, fork-join",
+      "confidence": 1.0,
+      "evidence_sentence": "we use the Fork-Join computing mode similar to OPENMP in our algorithm for parallel acceleration.",
+      "description": "Parallel acceleration technique using Fork-Join model"
+    },
+    {
+      "name": "MK01",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK01 dataset from Brandimarte (10×6)"
+    },
+    {
+      "name": "MK02",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK02 dataset (10×6)"
+    },
+    {
+      "name": "MK03",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK03 dataset (15×8)"
+    },
+    {
+      "name": "MK04",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK04 dataset (15×8)"
+    },
+    {
+      "name": "MK05",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK05 dataset (15×4)"
+    },
+    {
+      "name": "MK06",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK06 dataset (10×15)"
+    },
+    {
+      "name": "MK07",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK07 dataset (20×5)"
+    },
+    {
+      "name": "MK08",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK08 dataset (20×10)"
+    },
+    {
+      "name": "MK09",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK09 dataset (20×10)"
+    },
+    {
+      "name": "MK10",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "MK10 dataset (20×15)"
+    },
+    {
+      "name": "Best Known Results from Literature [15]",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "the best results [15]",
+      "description": "Best known makespan values from reference [15]"
+    },
+    {
+      "name": "DFJSP with New Job Insertions",
+      "type": "Problem",
+      "alpha_beta_gamma": "DFJSP|nji|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "we propose an improved genetic algorithm with parallel acceleration (HPGA) to solve the dynamic flexible job-shop scheduling problem with new job insertions.",
+      "description": "动态柔性作业车间调度问题，包含新作业插入的动态事件，优化目标为最大完工时间"
+    },
+    {
+      "name": "GA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "进化算法",
+      "search_mechanism": "交叉变异",
+      "confidence": 1.0,
+      "evidence_sentence": "the results of HPGA are better than the vanilla GA in most cases",
+      "description": "标准遗传算法（作为对比基线）"
+    },
+    {
+      "name": "Greedy Initialization Strategy",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "启发式方法",
+      "search_mechanism": "贪婪策略",
+      "confidence": 1.0,
+      "evidence_sentence": "a greedy strategy considering machine workload is applied to generate the initial population",
+      "description": "考虑机器负载的贪婪策略用于生成初始种群"
+    },
+    {
+      "name": "Local Tabu Search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "局部搜索",
+      "search_mechanism": "禁忌搜索",
+      "confidence": 1.0,
+      "evidence_sentence": "the local tabu search is taken into account to find higher quality solutions",
+      "description": "局部禁忌搜索用于提高解质量"
+    },
+    {
+      "name": "Parallel GA Operators",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "并行计算",
+      "search_mechanism": "并行加速",
+      "confidence": 1.0,
+      "evidence_sentence": "we design a parallelism technique for GA operators to accelerate algorithm execution based on their independent characteristics.",
+      "description": "基于GA算子独立特性的并行加速技术"
+    },
+    {
+      "name": "DFJSP Dataset (non-standard)",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "In this experiment, we use a new FJSP dataset and set a fixed running time (80 seconds) for all algorithms.",
+      "description": "论文自制的动态FJSP数据集，非标准库"
+    },
+    {
+      "name": "Static FJSP Dataset (non-standard)",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Experimental results on two dedicated datasets demonstrate that our proposed HPGA could obtain competitive advantages both on static and dynamic FJSP.",
+      "description": "论文自制的静态FJSP数据集，非标准库"
+    }
+  ],
+  "relations": [
+    {
+      "source": "HPGA",
+      "target": "Dynamic Flexible Job-shop Scheduling Problem (DFJSP)",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA algorithm solves dynamic FJSP with new job insertion."
+    },
+    {
+      "source": "HPGA",
+      "target": "Genetic Algorithm (GA)",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA is a hybrid genetic algorithm, thus uses GA mechanisms."
+    },
+    {
+      "source": "HPGA",
+      "target": "Tabu Search (TS)",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA incorporates local TS technique during individual selection. HPGA integrates tabu search as an improvement module after GA circulation."
+    },
+    {
+      "source": "HPGA",
+      "target": "Makespan (Cmax)",
+      "type": "Objective",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "The objective is minimization of makespan."
+    },
+    {
+      "source": "HPGA",
+      "target": "Dynamic Flexible Job Shop Scheduling Problem with New Job Insertions",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA solves the dynamic FJSP with new job insertions to minimize makespan"
+    },
+    {
+      "source": "HPGA",
+      "target": "Flexible Job Shop Scheduling Problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA can also solve static FJSP (implicitly through dynamic extension)"
+    },
+    {
+      "source": "Genetic Algorithm",
+      "target": "Flexible Job Shop Scheduling Problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Standard GA solves FJSP"
+    },
+    {
+      "source": "Genetic Algorithm",
+      "target": "Greedy initialization (LS/GS)",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "GA uses greedy initialization methods (LS/GS) for population initialization"
+    },
+    {
+      "source": "Genetic Algorithm",
+      "target": "Tabu Search (TS)",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "GA applies tabu search for local improvement on elite individuals"
+    },
+    {
+      "source": "HPGA",
+      "target": "Greedy initialization (LS/GS)",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA uses greedy strategy considering machine workload for initial population generation"
+    },
+    {
+      "source": "HPGA",
+      "target": "Genetic Algorithm",
+      "type": "SuperiorTo",
+      "benchmark": "non-standard",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA is presented as an improved version of GA for dynamic FJSP, but no explicit comparative results are given in the excerpt. Thus no concrete makespan evidence; relation inferred but confidence low."
+    },
+    {
+      "source": "HPGA",
+      "target": "FJSP",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA is proposed to solve the flexible job shop scheduling problem with makespan objective."
+    },
+    {
+      "source": "Original GA for FJSP",
+      "target": "FJSP",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Genetic algorithm designed for FJSP."
+    },
+    {
+      "source": "HPGA",
+      "target": "Greedy Initialization",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA uses the greedy initialization method to generate 60% of its initial population."
+    },
+    {
+      "source": "Tabu Search (TS)",
+      "target": "FJSP",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "TS is used to improve current solutions on FJSP by focusing on critical paths."
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "Solves",
+      "benchmark": "MK01-MK10",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA solves static FJSP on Brandimarte datasets"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Dynamic FJSP with new job insertion",
+      "type": "Solves",
+      "benchmark": "non-standard (custom dynamic dataset)",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA solves dynamic FJSP with new job insertion"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "Solves",
+      "benchmark": "MK01-MK10",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA solves static FJSP"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK02",
+      "makespan": 28,
+      "cpu_time": 0.0,
+      "improvement_pct": -3.45,
+      "description": "HPGA achieves makespan 28 vs Vanilla GA 29 on MK02"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK04",
+      "makespan": 62,
+      "cpu_time": 0.0,
+      "improvement_pct": -7.46,
+      "description": "HPGA achieves makespan 62 vs Vanilla GA 67 on MK04"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK05",
+      "makespan": 173,
+      "cpu_time": 0.0,
+      "improvement_pct": -1.7,
+      "description": "HPGA achieves makespan 173 vs Vanilla GA 176 on MK05"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK06",
+      "makespan": 64,
+      "cpu_time": 0.0,
+      "improvement_pct": -4.48,
+      "description": "HPGA achieves makespan 64 vs Vanilla GA 67 on MK06"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK07",
+      "makespan": 142,
+      "cpu_time": 0.0,
+      "improvement_pct": -3.4,
+      "description": "HPGA achieves makespan 142 vs Vanilla GA 147 on MK07"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK09",
+      "makespan": 307,
+      "cpu_time": 0.0,
+      "improvement_pct": -4.06,
+      "description": "HPGA achieves makespan 307 vs Vanilla GA 320 on MK09"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK10",
+      "makespan": 225,
+      "cpu_time": 0.0,
+      "improvement_pct": -1.75,
+      "description": "HPGA achieves makespan 225 vs Vanilla GA 229 on MK10"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Best Known Results from Literature [15]",
+      "type": "SuperiorTo",
+      "benchmark": "MK09",
+      "makespan": 307,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA matches best known makespan 307 on MK09"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Best Known Results from Literature [15]",
+      "type": "SuperiorTo",
+      "benchmark": "MK08",
+      "makespan": 523,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA matches best known makespan 523 on MK08"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Best Known Results from Literature [15]",
+      "type": "SuperiorTo",
+      "benchmark": "MK03",
+      "makespan": 204,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA matches best known makespan 204 on MK03"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Best Known Results from Literature [15]",
+      "type": "SuperiorTo",
+      "benchmark": "MK01",
+      "makespan": 40,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA matches best known makespan 40 on MK01"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK01",
+      "type": "EvaluatedOn",
+      "benchmark": "MK01",
+      "makespan": 40,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK01 = 40"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK02",
+      "type": "EvaluatedOn",
+      "benchmark": "MK02",
+      "makespan": 28,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK02 = 28"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK03",
+      "type": "EvaluatedOn",
+      "benchmark": "MK03",
+      "makespan": 204,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK03 = 204"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK04",
+      "type": "EvaluatedOn",
+      "benchmark": "MK04",
+      "makespan": 62,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK04 = 62"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK05",
+      "type": "EvaluatedOn",
+      "benchmark": "MK05",
+      "makespan": 173,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK05 = 173"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK06",
+      "type": "EvaluatedOn",
+      "benchmark": "MK06",
+      "makespan": 64,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK06 = 64"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK07",
+      "type": "EvaluatedOn",
+      "benchmark": "MK07",
+      "makespan": 142,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK07 = 142"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK08",
+      "type": "EvaluatedOn",
+      "benchmark": "MK08",
+      "makespan": 523,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK08 = 523"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK09",
+      "type": "EvaluatedOn",
+      "benchmark": "MK09",
+      "makespan": 307,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK09 = 307"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "MK10",
+      "type": "EvaluatedOn",
+      "benchmark": "MK10",
+      "makespan": 225,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA makespan on MK10 = 225"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK01",
+      "type": "EvaluatedOn",
+      "benchmark": "MK01",
+      "makespan": 40,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK01 = 40"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK02",
+      "type": "EvaluatedOn",
+      "benchmark": "MK02",
+      "makespan": 29,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK02 = 29"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK03",
+      "type": "EvaluatedOn",
+      "benchmark": "MK03",
+      "makespan": 204,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK03 = 204"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK04",
+      "type": "EvaluatedOn",
+      "benchmark": "MK04",
+      "makespan": 67,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK04 = 67"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK05",
+      "type": "EvaluatedOn",
+      "benchmark": "MK05",
+      "makespan": 176,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK05 = 176"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK06",
+      "type": "EvaluatedOn",
+      "benchmark": "MK06",
+      "makespan": 67,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK06 = 67"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK07",
+      "type": "EvaluatedOn",
+      "benchmark": "MK07",
+      "makespan": 147,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK07 = 147"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK08",
+      "type": "EvaluatedOn",
+      "benchmark": "MK08",
+      "makespan": 523,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK08 = 523"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK09",
+      "type": "EvaluatedOn",
+      "benchmark": "MK09",
+      "makespan": 320,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK09 = 320"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK10",
+      "type": "EvaluatedOn",
+      "benchmark": "MK10",
+      "makespan": 229,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA makespan on MK10 = 229"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK01",
+      "type": "EvaluatedOn",
+      "benchmark": "MK01",
+      "makespan": 40,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK01 = 40"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK02",
+      "type": "EvaluatedOn",
+      "benchmark": "MK02",
+      "makespan": 26,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK02 = 26"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK03",
+      "type": "EvaluatedOn",
+      "benchmark": "MK03",
+      "makespan": 204,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK03 = 204"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK04",
+      "type": "EvaluatedOn",
+      "benchmark": "MK04",
+      "makespan": 60,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK04 = 60"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK05",
+      "type": "EvaluatedOn",
+      "benchmark": "MK05",
+      "makespan": 172,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK05 = 172"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK06",
+      "type": "EvaluatedOn",
+      "benchmark": "MK06",
+      "makespan": 57,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK06 = 57"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK07",
+      "type": "EvaluatedOn",
+      "benchmark": "MK07",
+      "makespan": 139,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK07 = 139"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK08",
+      "type": "EvaluatedOn",
+      "benchmark": "MK08",
+      "makespan": 523,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK08 = 523"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK09",
+      "type": "EvaluatedOn",
+      "benchmark": "MK09",
+      "makespan": 307,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK09 = 307"
+    },
+    {
+      "source": "Best Known Results from Literature [15]",
+      "target": "MK10",
+      "type": "EvaluatedOn",
+      "benchmark": "MK10",
+      "makespan": 197,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best known makespan for MK10 = 197"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Fork-Join Parallel",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA uses Fork-Join parallel acceleration"
+    },
+    {
+      "source": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+      "target": "Makespan (Cmax)",
+      "type": "Optimizes",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA optimizes makespan"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "Makespan (Cmax)",
+      "type": "Optimizes",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA optimizes makespan"
+    },
+    {
+      "source": "HPGA",
+      "target": "DFJSP with New Job Insertions",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA解决带新作业插入的动态柔性作业车间调度问题（最小化最大完工时间）"
+    },
+    {
+      "source": "HPGA",
+      "target": "GA",
+      "type": "SuperiorTo",
+      "benchmark": "non-standard DFJSP dataset",
+      "makespan": 0,
+      "cpu_time": 80.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA在大多数算例上优于vanilla GA（具体数值未给出，仅定性描述）"
+    },
+    {
+      "source": "HPGA",
+      "target": "DFJSP Dataset (non-standard)",
+      "type": "EvaluatedOn",
+      "benchmark": "non-standard DFJSP dataset",
+      "makespan": 0,
+      "cpu_time": 80.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA在自制动态数据集上评估，固定运行时间80秒，结果优于GA"
+    },
+    {
+      "source": "HPGA",
+      "target": "Static FJSP Dataset (non-standard)",
+      "type": "EvaluatedOn",
+      "benchmark": "non-standard static FJSP dataset",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA在自制静态数据集上获得竞争优势（具体数值未给出）"
+    },
+    {
+      "source": "HPGA",
+      "target": "Greedy Initialization Strategy",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA使用贪婪初始化策略生成初始种群"
+    },
+    {
+      "source": "HPGA",
+      "target": "Local Tabu Search",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA集成局部禁忌搜索以提高解质量"
+    },
+    {
+      "source": "HPGA",
+      "target": "Parallel GA Operators",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA采用并行GA算子加速执行"
+    }
+  ]
+}

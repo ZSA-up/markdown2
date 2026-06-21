@@ -1,0 +1,170 @@
+language: [zh, en]
+
+name: scheduling_graph
+type: graph
+tags: [scheduling, manufacturing, optimization, graph]
+
+description:
+  zh: '调度领域知识图谱模板 - 从生产调度论文中提取问题、算法、Benchmark等核心知识，构建调度领域结构化知识图谱。'
+  en: 'Scheduling Domain Knowledge Graph Template - Extract problems, algorithms, benchmarks and other core knowledge from scheduling papers to build structured domain knowledge graphs.'
+
+output:
+  description:
+    zh: '调度领域结构化知识图谱，包含实体节点和关系边。'
+    en: 'Structured scheduling domain knowledge graph consisting of entity nodes and relation edges.'
+  entities:
+    description:
+      zh: '调度领域核心实体节点，包括问题、算法、Benchmark、目标函数、机制等。'
+      en: 'Core entity nodes in scheduling domain, including problems, algorithms, benchmarks, objectives, mechanisms, etc.'
+    fields:
+    - name: name
+      type: str
+      description:
+        zh: '实体名称，使用论文中最明确、最稳定的称呼。'
+        en: 'Entity name, using the most explicit and stable designation in the paper.'
+    - name: type
+      type: str
+      description:
+        zh: '实体类型。必须是以下之一：Problem（问题）/ Algorithm（算法）/ Benchmark（测试集）/ Objective（目标函数）/ Mechanism（机制）。'
+        en: 'Entity type. Must be one of: Problem / Algorithm / Benchmark / Objective / Mechanism.'
+    - name: alpha_beta_gamma
+      type: str
+      description:
+        zh: 'Graham三参数符号，仅Problem类型需要填写，格式如 alpha|beta|gamma，例如 FJSP|pmtn|Cmax。'
+        en: 'Graham three-field notation, only required for Problem type, format like alpha|beta|gamma, e.g., FJSP|pmtn|Cmax.'
+      required: false
+    - name: core_mechanism
+      type: str
+      description:
+        zh: '算法核心机制，仅Algorithm类型需要填写，如遗传算法、蚁群优化、禁忌搜索等。'
+        en: 'Core mechanism of the algorithm, only required for Algorithm type, e.g., Genetic Algorithm, Ant Colony Optimization, Tabu Search, etc.'
+      required: false
+    - name: search_mechanism
+      type: str
+      description:
+        zh: '算法搜索机制，仅Algorithm类型需要填写，如局部搜索、全局搜索、混合搜索等。'
+        en: 'Search mechanism of the algorithm, only required for Algorithm type, e.g., Local Search, Global Search, Hybrid Search, etc.'
+      required: false
+    - name: confidence
+      type: float
+      description:
+        zh: '置信度，范围0.0-1.0。1.0=原文明确证据+格式规范; 0.5=语义正确但格式不规范; 0.2=违反常识或缺乏证据。'
+        en: 'Confidence score, range 0.0-1.0. 1.0=explicit evidence from text and format compliant; 0.5=semantically correct but format non-compliant; 0.2=against common sense or lacks evidence.'
+      required: false
+      default: 0.5
+    - name: evidence_sentence
+      type: str
+      description:
+        zh: '支持该实体提取的原文证据句，必须来自论文原文。'
+        en: 'Evidence sentence from the original text supporting this entity extraction, must be from the paper.'
+      required: false
+    - name: description
+      type: str
+      description:
+        zh: '对该实体的简要描述或补充说明。'
+        en: 'Brief description or supplementary note for this entity.'
+      required: false
+  relations:
+    description:
+      zh: '调度领域实体之间的语义关系边。'
+      en: 'Semantic relation edges between scheduling domain entities.'
+    fields:
+    - name: source
+      type: str
+      description:
+        zh: '关系起点实体名称，必须对应已提取实体的名称。'
+        en: 'Source entity name of the relation, must correspond to an extracted entity name.'
+    - name: target
+      type: str
+      description:
+        zh: '关系终点实体名称，必须对应已提取实体的名称。'
+        en: 'Target entity name of the relation, must correspond to an extracted entity name.'
+    - name: type
+      type: str
+      description:
+        zh: '关系类型。必须是以下之一：Solves（解决）/ SuperiorTo（优于）/ AppliedTo（应用于）/ EvaluatedOn（在...上评估）/ UsesMechanism（使用机制）/ SubClassOf（子类于）。'
+        en: 'Relation type. Must be one of: Solves / SuperiorTo / AppliedTo / EvaluatedOn / UsesMechanism / SubClassOf.'
+    - name: benchmark
+      type: str
+      description:
+        zh: 'Benchmark名称，仅SuperiorTo或EvaluatedOn类型需要填写。'
+        en: 'Benchmark name, only required for SuperiorTo or EvaluatedOn relation types.'
+      required: false
+    - name: makespan
+      type: float
+      description:
+        zh: '完工时间（makespan）数值，仅SuperiorTo或EvaluatedOn类型且涉及性能比较时填写。'
+        en: 'Makespan value, only fill when SuperiorTo or EvaluatedOn involves performance comparison.'
+      required: false
+    - name: cpu_time
+      type: float
+      description:
+        zh: 'CPU时间（秒），仅SuperiorTo或EvaluatedOn类型且涉及性能比较时填写。'
+        en: 'CPU time in seconds, only fill when SuperiorTo or EvaluatedOn involves performance comparison.'
+      required: false
+    - name: improvement_pct
+      type: float
+      description:
+        zh: '改进百分比（%），仅SuperiorTo类型需要填写。'
+        en: 'Improvement percentage (%), only required for SuperiorTo relation type.'
+      required: false
+    - name: description
+      type: str
+      description:
+        zh: '对关系的简要描述或上下文说明。'
+        en: 'Brief description or contextual note for the relation.'
+      required: false
+
+guideline:
+  target:
+    zh: '你是一位生产调度领域的资深研究专家。请从以下论文中准确提取调度领域核心知识，构建结构化知识图谱。'
+    en: 'You are a senior research expert in production scheduling. Please accurately extract core scheduling domain knowledge from the following paper and construct a structured knowledge graph.'
+  rules_for_entities:
+    zh:
+    - 'Problem类型必须提取alpha|beta|gamma Graham三参数符号，格式必须包含两个竖线分隔的三个字段。'
+    - 'Algorithm类型必须区分core_mechanism（核心机制，如遗传算法、蚁群优化等）和search_mechanism（搜索机制，如局部搜索、全局搜索等）。'
+    - 'Benchmark仅收录标准库：LA/TA/ORB/DMU/MK/SFJS/MFJS/FT/ABZ/YN系列，非标准Benchmark应明确标记。'
+    - 'confidence评分标准：1.0=原文明确证据且格式完全规范；0.5=语义正确但格式不规范；0.2=违反常识或缺乏原文证据。'
+    - 'evidence_sentence必须直接来自论文原文，不能改写或概括。'
+    - '同一实体在全文中保持命名一致，避免使用缩写和全称混用。'
+    - '不要提取纯代词、泛称或无独立指代意义的词语。'
+    en:
+    - 'Problem type MUST extract alpha|beta|gamma Graham three-field notation, format must contain two vertical bars separating three fields.'
+    - 'Algorithm type MUST distinguish core_mechanism (e.g., Genetic Algorithm, Ant Colony Optimization) and search_mechanism (e.g., Local Search, Global Search).'
+    - 'Benchmark only includes standard libraries: LA/TA/ORB/DMU/MK/SFJS/MFJS/FT/ABZ/YN series; non-standard benchmarks should be explicitly marked.'
+    - 'Confidence scoring: 1.0=explicit evidence from text and fully compliant format; 0.5=semantically correct but format non-compliant; 0.2=against common sense or lacks evidence.'
+    - 'evidence_sentence must be directly from the original paper text, not paraphrased or summarized.'
+    - 'Maintain consistent naming for the same entity throughout the text; avoid mixing abbreviations and full names.'
+    - 'Do not extract pure pronouns, generic terms, or phrases without independent referential meaning.'
+  rules_for_relations:
+    zh:
+    - 'SuperiorTo关系必须附带benchmark名称和makespan数值（或improvement_pct）。'
+    - 'EvaluatedOn关系必须附带benchmark名称，如有性能数据也应填写makespan/cpu_time。'
+    - '仅在论文明确表达两个实体之间存在语义联系时创建关系，不要凭常识补充隐含关系。'
+    - '避免重复关系；若同一对实体存在多种不同关系，可分别记录。'
+    - '关系中的source和target必须对应已提取的实体名称，严禁指向未提取的实体。'
+    en:
+    - 'SuperiorTo relation MUST include benchmark name and makespan value (or improvement_pct).'
+    - 'EvaluatedOn relation MUST include benchmark name; if performance data is available, also fill makespan/cpu_time.'
+    - 'Only create relations when the paper explicitly expresses a semantic connection between two entities; do not supplement implied relations based on common sense.'
+    - 'Avoid duplicate relations; if the same pair of entities has multiple different relations, record them separately.'
+    - 'Source and target in relations must correspond to extracted entity names; strictly prohibit pointing to unextracted entities.'
+
+identifiers:
+  entity_id: name
+  relation_id: '{source}|{type}|{target}'
+  relation_members:
+    source: source
+    target: target
+
+options:
+  extraction_mode: two_stage
+  entity_merge_strategy: LLM_BALANCED
+  relation_merge_strategy: SIMPLE_MERGE
+  chunk_size: 4096
+  chunk_overlap: 512
+  max_workers: 4
+
+display:
+  entity_label: '{name} ({type})'
+  relation_label: '{type}'

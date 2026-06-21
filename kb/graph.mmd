@@ -1,0 +1,289 @@
+graph TD
+    Flexible_Job_Shop_Scheduling_Problem_(FJSP)["Flexible Job Shop Scheduling Problem (FJSP)(Problem)"]
+    Hybrid_Algorithm_(HA)["Hybrid Algorithm (HA)(Algorithm)"]
+    Genetic_Algorithm_(GA)["Genetic Algorithm (GA)(Algorithm)"]
+    Tabu_Search_(TS)["Tabu Search (TS)(Algorithm)"]
+    MK_series_(BRdata)["MK series (BRdata)(Benchmark)"]
+    Kacem_instances["Kacem instances(Benchmark)"]
+    Hurink_instances["Hurink instances(Benchmark)"]
+    LA_(Lawrence)_instances["LA (Lawrence) instances(Benchmark)"]
+    DP_(Dauzere_Peres)_instances["DP (Dauzere-Peres) instances(Benchmark)"]
+    Dynamic_Flexible_Job_shop_Scheduling_Problem_(DFJSP)["Dynamic Flexible Job-shop Scheduling Problem (DFJSP)(Problem)"]
+    HPGA["HPGA(Algorithm)"]
+    Makespan_(Cmax)["Makespan (Cmax)(Objective)"]
+    Dynamic_Flexible_Job_Shop_Scheduling_Problem_with_New_Job_Insertions["Dynamic Flexible Job Shop Scheduling Problem with New Job Insertions(Problem)"]
+    Flexible_Job_Shop_Scheduling_Problem["Flexible Job Shop Scheduling Problem(Problem)"]
+    Genetic_Algorithm["Genetic Algorithm(Algorithm)"]
+    GA_with_greedy_initialization_and_local_TS_(baseline_from_literature)["GA with greedy initialization and local TS (baseline from literature)(Algorithm)"]
+    HPGA_(Improved_Genetic_Algorithm_with_Parallel_Acceleration)["HPGA (Improved Genetic Algorithm with Parallel Acceleration)(Algorithm)"]
+    Greedy_initialization_(LS/GS)["Greedy initialization (LS/GS)(Algorithm)"]
+    FJSP["FJSP(Problem)"]
+    Hybrid_Genetic_Algorithm_with_Parallel_Acceleration_(HPGA)["Hybrid Genetic Algorithm with Parallel Acceleration (HPGA)(Algorithm)"]
+    Original_GA_for_FJSP["Original GA for FJSP(Algorithm)"]
+    Greedy_Initialization["Greedy Initialization(Method)"]
+    Dynamic_FJSP_with_new_job_insertion["Dynamic FJSP with new job insertion(Problem)"]
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search)["HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)(Algorithm)"]
+    Vanilla_GA["Vanilla GA(Algorithm)"]
+    Fork_Join_Parallel["Fork-Join Parallel(Algorithm)"]
+    MK01["MK01(Benchmark)"]
+    MK02["MK02(Benchmark)"]
+    MK03["MK03(Benchmark)"]
+    MK04["MK04(Benchmark)"]
+    MK05["MK05(Benchmark)"]
+    MK06["MK06(Benchmark)"]
+    MK07["MK07(Benchmark)"]
+    MK08["MK08(Benchmark)"]
+    MK09["MK09(Benchmark)"]
+    MK10["MK10(Benchmark)"]
+    Best_Known_Results_from_Literature_[15]["Best Known Results from Literature [15](Algorithm)"]
+    DFJSP_with_New_Job_Insertions["DFJSP with New Job Insertions(Problem)"]
+    GA["GA(Algorithm)"]
+    Greedy_Initialization_Strategy["Greedy Initialization Strategy(Algorithm)"]
+    Local_Tabu_Search["Local Tabu Search(Algorithm)"]
+    Parallel_GA_Operators["Parallel GA Operators(Algorithm)"]
+    DFJSP_Dataset_(non_standard)["DFJSP Dataset (non-standard)(Benchmark)"]
+    Static_FJSP_Dataset_(non_standard)["Static FJSP Dataset (non-standard)(Benchmark)"]
+    FJ|_|_["FJ| | (Problem)"]
+    J|_|_["J| | (Problem)"]
+    FJ|dyn,ni|_["FJ|dyn,ni| (Problem)"]
+    Tabu_Search["Tabu Search(Algorithm)"]
+    Local_Search["Local Search(Algorithm)"]
+    job_shop_scheduling_problem["job-shop scheduling problem(Problem)"]
+    flexible_job_shop_problem["flexible job-shop problem(Problem)"]
+    hybrid_flow_shop_problem["hybrid flow-shop problem(Problem)"]
+    assembly_shop_problem["assembly shop problem(Problem)"]
+    re_entrant_scheduling_problem["re-entrant scheduling problem(Problem)"]
+    machine_assignment_problem["machine assignment problem(Problem)"]
+    operations_sequencing["operations sequencing(Problem)"]
+    flexible_manufacturing_system_scheduling_problem["flexible manufacturing system scheduling problem(Problem)"]
+    mixed_integer_programming["mixed integer programming(Algorithm)"]
+    evolutionary_algorithm["evolutionary algorithm(Algorithm)"]
+    swarm_intelligence_algorithm["swarm intelligence algorithm(Algorithm)"]
+    heuristic_dispatching_rules["heuristic dispatching rules(Algorithm)"]
+    ant_colony_algorithm["ant colony algorithm(Algorithm)"]
+    particle_swarm_optimization["particle swarm optimization(Algorithm)"]
+    genetic_algorithm["genetic algorithm(Algorithm)"]
+    tabu_search["tabu search(Algorithm)"]
+    FJm|new_job_insertions|C_max["FJm|new_job_insertions|C_max(Problem)"]
+    FJm||_["FJm||-(Problem)"]
+    Improved_Genetic_Algorithm_with_Parallel_Acceleration_(HPGA)["Improved Genetic Algorithm with Parallel Acceleration (HPGA)(Algorithm)"]
+    Greedy_Decoding_Method_with_Idle_Insertion["Greedy Decoding Method with Idle Insertion(Algorithm)"]
+    Hybrid_Global_and_Local_Selection_Method["Hybrid Global and Local Selection Method(Algorithm)"]
+    Preserving_Order_based_Crossover_(POX)["Preserving Order-based Crossover (POX)(Algorithm)"]
+    Multipoint_Variation_(MPV)["Multipoint Variation (MPV)(Algorithm)"]
+    Dispatching_Rules["Dispatching Rules(Algorithm)"]
+    Greedy_Strategy_considering_Machine_Workload["Greedy Strategy considering Machine Workload(Algorithm)"]
+    Dynamic_Scheduling_Mechanism["Dynamic Scheduling Mechanism(Algorithm)"]
+    Parallelism_Technique["Parallelism Technique(Algorithm)"]
+    Precedence_Constraint["Precedence Constraint(Constraint)"]
+    No_Preemption_Constraint["No Preemption Constraint(Constraint)"]
+    Machine_Capacity_Constraint["Machine Capacity Constraint(Constraint)"]
+    FJ||C_max["FJ||C_max(Problem)"]
+    Disjunctive_Graph["Disjunctive Graph(Model)"]
+    Makespan["Makespan(Objective)"]
+    3x3_FJSP_instance["3x3 FJSP instance(Benchmark)"]
+    greedy_strategy_with_idle_insertion["greedy strategy with idle insertion(Algorithm)"]
+    G_MPS_algorithm["G-MPS algorithm(Algorithm)"]
+    hybrid_elite_and_tournament_strategy["hybrid elite and tournament strategy(Algorithm)"]
+    FJSP||Cmax["FJSP||Cmax(Problem)"]
+    Hybrid_genetic_algorithm_with_parallel_acceleration["Hybrid genetic algorithm with parallel acceleration(Algorithm)"]
+    Precedence_Operation_Crossover["Precedence Operation Crossover(Algorithm)"]
+    Job_Based_Crossover["Job-Based Crossover(Algorithm)"]
+    Swapping_mutation["Swapping mutation(Algorithm)"]
+    Neighborhood_mutation["Neighborhood mutation(Algorithm)"]
+    FJ|r_j|C_max["FJ|r_j|C_max(Problem)"]
+    TS["TS(Algorithm)"]
+    MK01_MK10["MK01-MK10(Benchmark)"]
+    dynamic_FJSP_dataset*_(non_standard)["dynamic FJSP dataset* (non-standard)(Benchmark)"]
+    FJSP|static|Cmax["FJSP|static|Cmax(Problem)"]
+    FJSP|dynamic|Cmax["FJSP|dynamic|Cmax(Problem)"]
+    Best_[15]["Best [15](Algorithm)"]
+    MK["MK(Benchmark)"]
+    01.txt_10.txt["01.txt-10.txt(Benchmark)"]
+    FJ|r_j,insert|C_max["FJ|r_j,insert|C_max(Problem)"]
+    vanilla_GA["vanilla GA(Algorithm)"]
+    greedy_strategy["greedy strategy(Algorithm)"]
+    local_tabu_search["local tabu search(Algorithm)"]
+    new_FJSP_dataset_(Non_standard)["new FJSP dataset (Non-standard)(Benchmark)"]
+    two_dedicated_datasets_(Non_standard)["two dedicated datasets (Non-standard)(Benchmark)"]
+    J|dyn|Cmax["J|dyn|Cmax(Problem)"]
+    FJ|seq_flex|Cmax["FJ|seq_flex|Cmax(Problem)"]
+    List_scheduling_and_beam_search["List scheduling and beam search(Algorithm)"]
+    FJ||Cmax["FJ||Cmax(Problem)"]
+    heuristic_algorithm["heuristic algorithm(Algorithm)"]
+    FJ|large_scale|Cmax["FJ|large-scale|Cmax(Problem)"]
+    integrated_search_heuristic["integrated search heuristic(Algorithm)"]
+    FJ|multiobj,constr|Cmax["FJ|multiobj,constr|Cmax(Problem)"]
+    genetic_algorithm_with_Tabu_Search["genetic algorithm with Tabu Search(Algorithm)"]
+    efficient_genetic_algorithm["efficient genetic algorithm(Algorithm)"]
+    J|dyn,multiobj|Cmax["J|dyn,multiobj|Cmax(Problem)"]
+    hybrid_genetic_algorithm_and_Tabu_Search["hybrid genetic algorithm and Tabu Search(Algorithm)"]
+    effective_hybrid_genetic_algorithm_and_Tabu_Search["effective hybrid genetic algorithm and Tabu Search(Algorithm)"]
+    Hybrid_Algorithm_(HA) -->|"Solves"| Flexible_Job_Shop_Scheduling_Problem_(FJSP)
+    Hybrid_Algorithm_(HA) -->|"EvaluatedOn [MK series (BRdata)]"| MK_series_(BRdata)
+    Hybrid_Algorithm_(HA) -->|"EvaluatedOn [Kacem instances]"| Kacem_instances
+    Hybrid_Algorithm_(HA) -->|"EvaluatedOn [Hurink instances]"| Hurink_instances
+    Hybrid_Algorithm_(HA) -->|"UsesMechanism"| Genetic_Algorithm_(GA)
+    Hybrid_Algorithm_(HA) -->|"UsesMechanism"| Tabu_Search_(TS)
+    Hybrid_Algorithm_(HA) -->|"EvaluatedOn [LA (Lawrence) instances]"| LA_(Lawrence)_instances
+    Hybrid_Algorithm_(HA) -->|"EvaluatedOn [DP (Dauzere-Peres) instances]"| DP_(Dauzere_Peres)_instances
+    Hybrid_Algorithm_(HA) -->|"SuperiorTo [MK series (BRdata)]"| Genetic_Algorithm_(GA)
+    Hybrid_Algorithm_(HA) -->|"SuperiorTo [MK series (BRdata)]"| Tabu_Search_(TS)
+    HPGA -->|"Solves"| Dynamic_Flexible_Job_shop_Scheduling_Problem_(DFJSP)
+    HPGA -->|"UsesMechanism"| Genetic_Algorithm_(GA)
+    HPGA -->|"UsesMechanism"| Tabu_Search_(TS)
+    HPGA -->|"Objective"| Makespan_(Cmax)
+    HPGA -->|"Solves"| Dynamic_Flexible_Job_Shop_Scheduling_Problem_with_New_Job_Insertions
+    HPGA -->|"Solves"| Flexible_Job_Shop_Scheduling_Problem
+    Genetic_Algorithm -->|"Solves"| Flexible_Job_Shop_Scheduling_Problem
+    Genetic_Algorithm -->|"UsesMechanism"| Greedy_initialization_(LS/GS)
+    Genetic_Algorithm -->|"UsesMechanism"| Tabu_Search_(TS)
+    HPGA -->|"UsesMechanism"| Greedy_initialization_(LS/GS)
+    HPGA -->|"SuperiorTo [non-standard]"| Genetic_Algorithm
+    HPGA -->|"Solves"| FJSP
+    Original_GA_for_FJSP -->|"Solves"| FJSP
+    HPGA -->|"UsesMechanism"| Greedy_Initialization
+    Tabu_Search_(TS) -->|"Solves"| FJSP
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"Solves [MK01-MK10]"| Flexible_Job_Shop_Scheduling_Problem_(FJSP)
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"Solves [non-standard (custom dynamic dataset)]"| Dynamic_FJSP_with_new_job_insertion
+    Vanilla_GA -->|"Solves [MK01-MK10]"| Flexible_Job_Shop_Scheduling_Problem_(FJSP)
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK02]"| Vanilla_GA
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK04]"| Vanilla_GA
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK05]"| Vanilla_GA
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK06]"| Vanilla_GA
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK07]"| Vanilla_GA
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK09]"| Vanilla_GA
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK10]"| Vanilla_GA
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK09]"| Best_Known_Results_from_Literature_[15]
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK08]"| Best_Known_Results_from_Literature_[15]
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK03]"| Best_Known_Results_from_Literature_[15]
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"SuperiorTo [MK01]"| Best_Known_Results_from_Literature_[15]
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK01]"| MK01
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK02]"| MK02
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK03]"| MK03
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK04]"| MK04
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK05]"| MK05
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK06]"| MK06
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK07]"| MK07
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK08]"| MK08
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK09]"| MK09
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"EvaluatedOn [MK10]"| MK10
+    Vanilla_GA -->|"EvaluatedOn [MK01]"| MK01
+    Vanilla_GA -->|"EvaluatedOn [MK02]"| MK02
+    Vanilla_GA -->|"EvaluatedOn [MK03]"| MK03
+    Vanilla_GA -->|"EvaluatedOn [MK04]"| MK04
+    Vanilla_GA -->|"EvaluatedOn [MK05]"| MK05
+    Vanilla_GA -->|"EvaluatedOn [MK06]"| MK06
+    Vanilla_GA -->|"EvaluatedOn [MK07]"| MK07
+    Vanilla_GA -->|"EvaluatedOn [MK08]"| MK08
+    Vanilla_GA -->|"EvaluatedOn [MK09]"| MK09
+    Vanilla_GA -->|"EvaluatedOn [MK10]"| MK10
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK01]"| MK01
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK02]"| MK02
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK03]"| MK03
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK04]"| MK04
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK05]"| MK05
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK06]"| MK06
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK07]"| MK07
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK08]"| MK08
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK09]"| MK09
+    Best_Known_Results_from_Literature_[15] -->|"EvaluatedOn [MK10]"| MK10
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"UsesMechanism"| Fork_Join_Parallel
+    HPGA_(Hybrid_Parallel_Genetic_Algorithm_and_Tabu_Search) -->|"Optimizes"| Makespan_(Cmax)
+    Vanilla_GA -->|"Optimizes"| Makespan_(Cmax)
+    HPGA -->|"Solves"| DFJSP_with_New_Job_Insertions
+    HPGA -->|"SuperiorTo [non-standard DFJSP dataset]"| GA
+    HPGA -->|"EvaluatedOn [non-standard DFJSP dataset]"| DFJSP_Dataset_(non_standard)
+    HPGA -->|"EvaluatedOn [non-standard static FJSP dataset]"| Static_FJSP_Dataset_(non_standard)
+    HPGA -->|"UsesMechanism"| Greedy_Initialization_Strategy
+    HPGA -->|"UsesMechanism"| Local_Tabu_Search
+    HPGA -->|"UsesMechanism"| Parallel_GA_Operators
+    HPGA -->|"Solves"| FJ|dyn,ni|_
+    FJ|_|_ -->|"VariantOf"| J|_|_
+    HPGA -->|"Accelerates"| Local_Search
+    HPGA -->|"Combines"| Genetic_Algorithm
+    flexible_job_shop_problem -->|"GeneralizationOf"| job_shop_scheduling_problem
+    mixed_integer_programming -->|"Solves"| hybrid_flow_shop_problem
+    mixed_integer_programming -->|"Solves"| assembly_shop_problem
+    mixed_integer_programming -->|"Solves"| re_entrant_scheduling_problem
+    mixed_integer_programming -->|"Solves"| job_shop_scheduling_problem
+    mixed_integer_programming -->|"Solves"| flexible_job_shop_problem
+    evolutionary_algorithm -->|"Solves"| hybrid_flow_shop_problem
+    evolutionary_algorithm -->|"Solves"| assembly_shop_problem
+    evolutionary_algorithm -->|"Solves"| re_entrant_scheduling_problem
+    evolutionary_algorithm -->|"Solves"| job_shop_scheduling_problem
+    evolutionary_algorithm -->|"Solves"| flexible_job_shop_problem
+    swarm_intelligence_algorithm -->|"Solves"| hybrid_flow_shop_problem
+    swarm_intelligence_algorithm -->|"Solves"| assembly_shop_problem
+    swarm_intelligence_algorithm -->|"Solves"| re_entrant_scheduling_problem
+    swarm_intelligence_algorithm -->|"Solves"| job_shop_scheduling_problem
+    swarm_intelligence_algorithm -->|"Solves"| flexible_job_shop_problem
+    heuristic_dispatching_rules -->|"Solves"| flexible_job_shop_problem
+    ant_colony_algorithm -->|"Solves"| flexible_job_shop_problem
+    particle_swarm_optimization -->|"Solves"| flexible_job_shop_problem
+    genetic_algorithm -->|"Solves"| flexible_job_shop_problem
+    tabu_search -->|"Solves"| flexible_job_shop_problem
+    heuristic_dispatching_rules -->|"Solves"| machine_assignment_problem
+    tabu_search -->|"Solves"| operations_sequencing
+    flexible_job_shop_problem -->|"HasSubProblem"| machine_assignment_problem
+    flexible_job_shop_problem -->|"HasSubProblem"| operations_sequencing
+    Improved_Genetic_Algorithm_with_Parallel_Acceleration_(HPGA) -->|"Solve"| FJm|new_job_insertions|C_max
+    Genetic_Algorithm_(GA) -->|"Solve"| FJm||_
+    Tabu_Search_(TS) -->|"ComponentOf"| Genetic_Algorithm_(GA)
+    Tabu_Search_(TS) -->|"ComponentOf"| Improved_Genetic_Algorithm_with_Parallel_Acceleration_(HPGA)
+    Greedy_Decoding_Method_with_Idle_Insertion -->|"ComponentOf"| Genetic_Algorithm_(GA)
+    Hybrid_Global_and_Local_Selection_Method -->|"ComponentOf"| Genetic_Algorithm_(GA)
+    Preserving_Order_based_Crossover_(POX) -->|"ComponentOf"| Genetic_Algorithm_(GA)
+    Multipoint_Variation_(MPV) -->|"ComponentOf"| Genetic_Algorithm_(GA)
+    Greedy_Strategy_considering_Machine_Workload -->|"ComponentOf"| Improved_Genetic_Algorithm_with_Parallel_Acceleration_(HPGA)
+    Dynamic_Scheduling_Mechanism -->|"ComponentOf"| Improved_Genetic_Algorithm_with_Parallel_Acceleration_(HPGA)
+    Parallelism_Technique -->|"ComponentOf"| Improved_Genetic_Algorithm_with_Parallel_Acceleration_(HPGA)
+    FJm|new_job_insertions|C_max -->|"HasConstraint"| Precedence_Constraint
+    FJm|new_job_insertions|C_max -->|"HasConstraint"| No_Preemption_Constraint
+    FJm|new_job_insertions|C_max -->|"HasConstraint"| Machine_Capacity_Constraint
+    Genetic_Algorithm -->|"Solve"| FJ||C_max
+    Tabu_Search -->|"Solve"| FJ||C_max
+    FJ||C_max -->|"RepresentAs"| Disjunctive_Graph
+    Genetic_Algorithm -->|"FitnessFunction"| Makespan
+    FJ||C_max -->|"Optimize"| Makespan
+    genetic_algorithm -->|"Solve"| FJSP
+    greedy_strategy_with_idle_insertion -->|"DecodeFor"| genetic_algorithm
+    G_MPS_algorithm -->|"InitializeFor"| genetic_algorithm
+    hybrid_elite_and_tournament_strategy -->|"SelectFor"| genetic_algorithm
+    Hybrid_genetic_algorithm_with_parallel_acceleration -->|"Solves"| FJSP||Cmax
+    Tabu_Search -->|"Solves"| FJSP||Cmax
+    Hybrid_genetic_algorithm_with_parallel_acceleration -->|"Contains"| Genetic_Algorithm
+    Hybrid_genetic_algorithm_with_parallel_acceleration -->|"Contains"| Tabu_Search
+    Hybrid_genetic_algorithm_with_parallel_acceleration -->|"Uses"| Precedence_Operation_Crossover
+    Hybrid_genetic_algorithm_with_parallel_acceleration -->|"Uses"| Job_Based_Crossover
+    Hybrid_genetic_algorithm_with_parallel_acceleration -->|"Uses"| Swapping_mutation
+    Hybrid_genetic_algorithm_with_parallel_acceleration -->|"Uses"| Neighborhood_mutation
+    HPGA -->|"EvaluatedOn [MK01-MK10]"| MK01_MK10
+    HPGA -->|"EvaluatedOn [dynamic FJSP dataset* (non-standard)]"| dynamic_FJSP_dataset*_(non_standard)
+    HPGA -->|"Hybridizes"| GA
+    HPGA -->|"Hybridizes"| TS
+    HPGA -->|"Solves"| FJ||C_max
+    HPGA -->|"Solves"| FJ|r_j|C_max
+    HPGA -->|"SuperiorTo [MK02, MK04]"| Vanilla_GA
+    Best_[15] -->|"SuperiorTo [MK06]"| HPGA
+    Vanilla_GA -->|"SuperiorTo [01.txt-10.txt]"| HPGA
+    HPGA -->|"EvaluatedOn [MK01]"| MK
+    Vanilla_GA -->|"EvaluatedOn [MK01]"| MK
+    Best_[15] -->|"EvaluatedOn [MK01]"| MK
+    HPGA -->|"EvaluatedOn [01.txt]"| 01.txt_10.txt
+    Vanilla_GA -->|"EvaluatedOn [01.txt]"| 01.txt_10.txt
+    HPGA -->|"SuperiorTo [new FJSP dataset (Non-standard)]"| vanilla_GA
+    HPGA -->|"EvaluatedOn [two dedicated datasets (Non-standard)]"| two_dedicated_datasets_(Non_standard)
+    HPGA -->|"EvaluatedOn [new FJSP dataset (Non-standard)]"| new_FJSP_dataset_(Non_standard)
+    vanilla_GA -->|"EvaluatedOn [new FJSP dataset (Non-standard)]"| new_FJSP_dataset_(Non_standard)
+    HPGA -->|"Solve"| FJ|r_j,insert|C_max
+    HPGA -->|"Utilize"| greedy_strategy
+    HPGA -->|"Utilize"| local_tabu_search
+    Dispatching_Rules -->|"Solves"| J|dyn|Cmax
+    List_scheduling_and_beam_search -->|"Solves"| FJ|seq_flex|Cmax
+    heuristic_algorithm -->|"Solves"| FJ||Cmax
+    integrated_search_heuristic -->|"Solves"| FJ|large_scale|Cmax
+    genetic_algorithm_with_Tabu_Search -->|"Solves"| FJ|multiobj,constr|Cmax
+    efficient_genetic_algorithm -->|"Solves"| FJ||Cmax
+    hybrid_genetic_algorithm_and_Tabu_Search -->|"Solves"| J|dyn,multiobj|Cmax
+    effective_hybrid_genetic_algorithm_and_Tabu_Search -->|"Solves"| FJ||Cmax

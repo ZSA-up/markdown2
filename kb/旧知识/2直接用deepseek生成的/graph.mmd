@@ -1,0 +1,15 @@
+graph TD
+    FJSP["FJSP(Problem)"]
+    JSP["JSP(Problem)"]
+    HPGA["HPGA(Algorithm)"]
+    Genetic_Algorithm_(GA)["Genetic Algorithm (GA)(Algorithm)"]
+    Tabu_Search_(TS)["Tabu Search (TS)(Algorithm)"]
+    Integrated_Approach["Integrated Approach(Mechanism)"]
+    Hierarchical_Approach["Hierarchical Approach(Mechanism)"]
+    HPGA -->|"Solves"| FJSP
+    FJSP -->|"SubClassOf"| JSP
+    HPGA -->|"UsesMechanism"| Genetic_Algorithm_(GA)
+    Genetic_Algorithm_(GA) -->|"AppliedTo"| FJSP
+    Tabu_Search_(TS) -->|"AppliedTo"| FJSP
+    Hierarchical_Approach -->|"AppliedTo"| FJSP
+    Integrated_Approach -->|"AppliedTo"| FJSP

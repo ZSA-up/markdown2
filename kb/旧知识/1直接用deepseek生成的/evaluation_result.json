@@ -1,0 +1,52 @@
+{
+  "track": "empirical",
+  "gain_vector": {
+    "performance": [],
+    "novelty": {
+      "novelty_score": 0.85,
+      "novel_mechanisms": [
+        "遗传算法与禁忌搜索的混合框架",
+        "全局探索(GA)与局部开发(TS)协同",
+        "基于种群进化的交叉、变异与选择操作",
+        "全局探索(Exploration)",
+        "基于邻域结构的引导式局部搜索与禁忌表机制",
+        "局部开发(Exploitation)"
+      ],
+      "novel_objectives": [
+        "Makespan Minimization"
+      ],
+      "novel_problems": [
+        "Flexible Job Shop Scheduling Problem (FJSP)",
+        "Job Shop Scheduling Problem (JSP)"
+      ]
+    },
+    "coverage": {
+      "coverage_score": 0.4,
+      "new_algorithms": [
+        "Hybrid Algorithm (HA)"
+      ],
+      "new_problems": [
+        "Flexible Job Shop Scheduling Problem (FJSP)",
+        "Job Shop Scheduling Problem (JSP)"
+      ],
+      "new_combinations": []
+    }
+  },
+  "cross_domain_potential": null,
+  "conflicts": [],
+  "decision": "accept",
+  "decision_reason": "新颖性增益=0.85，新机制: 遗传算法与禁忌搜索的混合框架, 全局探索(GA)与局部开发(TS)协同, 基于种群进化的交叉、变异与选择操作",
+  "evolution_log": {
+    "timestamp": "2026-06-16T09:52:19.986919",
+    "source_paper": "output\\1\\1.md",
+    "track": "empirical",
+    "decision": "accept",
+    "reason": "新颖性增益=0.85，新机制: 遗传算法与禁忌搜索的混合框架, 全局探索(GA)与局部开发(TS)协同, 基于种群进化的交叉、变异与选择操作",
+    "gain_summary": {
+      "performance_gains": 0,
+      "novelty_score": 0.85,
+      "coverage_score": 0.4
+    },
+    "conflicts": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "algorithms": {
+    "HPGA": {
+      "core_mechanism": "Parallel acceleration of genetic operators (selection, crossover, mutation) and local search execution",
+      "search_mechanism": "Hybrid meta-heuristic combining global evolutionary search with local refinement in an integrated framework",
+      "problems": []
+    },
+    "Genetic Algorithm (GA)": {
+      "core_mechanism": "Dual-vector chromosome encoding (machine selection & operation sequence), population initialization, and genetic operators",
+      "search_mechanism": "Population-based evolutionary search guided by fitness evaluation and greedy decoding with idle insertion",
+      "problems": []
+    },
+    "Tabu Search (TS)": {
+      "core_mechanism": "Neighborhood exploration with tabu list restriction and aspiration criteria",
+      "search_mechanism": "Iterative local search avoiding cycling via short-term memory structures",
+      "problems": []
+    }
+  },
+  "problems": {
+    "FJSP": {
+      "alpha_beta_gamma": "FJSP|dynamic, new job insertion|Cmax",
+      "objectives": []
+    },
+    "JSP": {
+      "alpha_beta_gamma": "JSP||Cmax",
+      "objectives": []
+    }
+  },
+  "benchmarks": {},
+  "relations": [
+    {
+      "source": "HPGA",
+      "target": "FJSP",
+      "type": "Solves",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "HPGA专门针对带新工件插入的动态FJSP设计。"
+    },
+    {
+      "source": "FJSP",
+      "target": "JSP",
+      "type": "SubClassOf",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "FJSP是JSP的泛化形式，增加了机器选择的灵活性。"
+    },
+    {
+      "source": "HPGA",
+      "target": "Genetic Algorithm (GA)",
+      "type": "UsesMechanism",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "HPGA以遗传算法为基础框架进行混合与并行化改进。"
+    },
+    {
+      "source": "Genetic Algorithm (GA)",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "GA被广泛调整并应用于求解不同规模和工艺路线的FJSP。"
+    },
+    {
+      "source": "Tabu Search (TS)",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "TS算法被应用于FJSP的排序子问题或集成求解中。"
+    },
+    {
+      "source": "Hierarchical Approach",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "分层策略应用于FJSP以降低求解复杂度。"
+    },
+    {
+      "source": "Integrated Approach",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "集成策略应用于FJSP以同时优化路由与调度，获取更高质量解。"
+    }
+  ],
+  "papers_indexed": [
+    "output\\2\\2.md"
+  ]
+}

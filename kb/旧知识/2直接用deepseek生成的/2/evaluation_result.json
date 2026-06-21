@@ -1,0 +1,52 @@
+{
+  "track": "empirical",
+  "gain_vector": {
+    "performance": [],
+    "novelty": {
+      "novelty_score": 0.7,
+      "novel_mechanisms": [
+        "Parallel acceleration of genetic operators (selection, crossover, mutation) and local search execution",
+        "Hybrid meta-heuristic combining global evolutionary search with local refinement in an integrated framework",
+        "Dual-vector chromosome encoding (machine selection & operation sequence), population initialization, and genetic operators",
+        "Population-based evolutionary search guided by fitness evaluation and greedy decoding with idle insertion",
+        "Neighborhood exploration with tabu list restriction and aspiration criteria",
+        "Iterative local search avoiding cycling via short-term memory structures"
+      ],
+      "novel_objectives": [],
+      "novel_problems": [
+        "FJSP",
+        "JSP"
+      ]
+    },
+    "coverage": {
+      "coverage_score": 0.6,
+      "new_algorithms": [
+        "HPGA",
+        "Genetic Algorithm (GA)",
+        "Tabu Search (TS)"
+      ],
+      "new_problems": [
+        "FJSP",
+        "JSP"
+      ],
+      "new_combinations": []
+    }
+  },
+  "cross_domain_potential": null,
+  "conflicts": [],
+  "decision": "accept",
+  "decision_reason": "新颖性增益=0.7，新机制: Parallel acceleration of genetic operators (selection, crossover, mutation) and local search execution, Hybrid meta-heuristic combining global evolutionary search with local refinement in an integrated framework, Dual-vector chromosome encoding (machine selection & operation sequence), population initialization, and genetic operators",
+  "evolution_log": {
+    "timestamp": "2026-06-15T21:04:19.684342",
+    "source_paper": "output\\2\\2.md",
+    "track": "empirical",
+    "decision": "accept",
+    "reason": "新颖性增益=0.7，新机制: Parallel acceleration of genetic operators (selection, crossover, mutation) and local search execution, Hybrid meta-heuristic combining global evolutionary search with local refinement in an integrated framework, Dual-vector chromosome encoding (machine selection & operation sequence), population initialization, and genetic operators",
+    "gain_summary": {
+      "performance_gains": 0,
+      "novelty_score": 0.7,
+      "coverage_score": 0.6
+    },
+    "conflicts": []
+  }
+}

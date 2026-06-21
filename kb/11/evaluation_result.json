@@ -1,0 +1,115 @@
+{
+  "track": "empirical",
+  "gain_vector": {
+    "performance": [
+      {
+        "benchmark": "MK series (BRdata)",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Hybrid Algorithm (HA)",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "Kacem instances",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Hybrid Algorithm (HA)",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "Hurink instances",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Hybrid Algorithm (HA)",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "LA (Lawrence) instances",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Hybrid Algorithm (HA)",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "DP (Dauzere-Peres) instances",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Hybrid Algorithm (HA)",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK series (BRdata)",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Hybrid Algorithm (HA)",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK series (BRdata)",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Hybrid Algorithm (HA)",
+        "new_makespan": 0,
+        "improvement_pct": null
+      }
+    ],
+    "novelty": {
+      "novelty_score": 0.55,
+      "novel_mechanisms": [
+        "进化算法 - 遗传算法; 禁忌搜索",
+        "交叉变异 (GA); 邻域移动 (TS)",
+        "进化算法",
+        "交叉变异",
+        "禁忌搜索",
+        "邻域移动"
+      ],
+      "novel_objectives": [],
+      "novel_problems": [
+        "Flexible Job Shop Scheduling Problem (FJSP)"
+      ]
+    },
+    "coverage": {
+      "coverage_score": 0.85,
+      "new_algorithms": [
+        "Hybrid Algorithm (HA)",
+        "Genetic Algorithm (GA)",
+        "Tabu Search (TS)"
+      ],
+      "new_problems": [
+        "Flexible Job Shop Scheduling Problem (FJSP)"
+      ],
+      "new_combinations": [
+        "(Hybrid Algorithm (HA), MK series (BRdata))",
+        "(Hybrid Algorithm (HA), Kacem instances)",
+        "(Hybrid Algorithm (HA), Hurink instances)",
+        "(Hybrid Algorithm (HA), LA (Lawrence) instances)",
+        "(Hybrid Algorithm (HA), DP (Dauzere-Peres) instances)",
+        "(Hybrid Algorithm (HA), MK series (BRdata))",
+        "(Hybrid Algorithm (HA), MK series (BRdata))"
+      ]
+    }
+  },
+  "cross_domain_potential": null,
+  "conflicts": [],
+  "decision": "accept",
+  "decision_reason": "首次记录MK series (BRdata)的评测数据；首次记录Kacem instances的评测数据；首次记录Hurink instances的评测数据；首次记录LA (Lawrence) instances的评测数据；首次记录DP (Dauzere-Peres) instances的评测数据；首次记录MK series (BRdata)的评测数据；首次记录MK series (BRdata)的评测数据",
+  "evolution_log": {
+    "timestamp": "2026-06-17T09:23:22.184507",
+    "source_paper": "output\\1\\11.md",
+    "track": "empirical",
+    "decision": "accept",
+    "reason": "首次记录MK series (BRdata)的评测数据；首次记录Kacem instances的评测数据；首次记录Hurink instances的评测数据；首次记录LA (Lawrence) instances的评测数据；首次记录DP (Dauzere-Peres) instances的评测数据；首次记录MK series (BRdata)的评测数据；首次记录MK series (BRdata)的评测数据",
+    "gain_summary": {
+      "performance_gains": 7,
+      "novelty_score": 0.55,
+      "coverage_score": 0.85
+    },
+    "conflicts": []
+  }
+}

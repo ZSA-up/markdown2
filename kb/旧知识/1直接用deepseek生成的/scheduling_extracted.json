@@ -1,0 +1,135 @@
+{
+  "source": "output\\1\\1.md",
+  "extracted_at": "2026-06-16T09:52:19.747204",
+  "entities": [
+    {
+      "name": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP||Cmax",
+      "confidence": 1.0,
+      "evidence_sentence": "Flexible job shop scheduling problem (FJSP) which is an extension of the classical job shop scheduling problem is a very important problem in the modern manufacturing system.",
+      "description": "允许工序从给定机器集中任选一台加工的调度问题，是经典JSP的扩展，属于NP-hard问题。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      }
+    },
+    {
+      "name": "Job Shop Scheduling Problem (JSP)",
+      "type": "Problem",
+      "alpha_beta_gamma": "JSP||Cmax",
+      "confidence": 1.0,
+      "evidence_sentence": "The classical JSP which is one of the most difficult problems in this field had been proved to be a NP-hard problem (Graey et al., 1976).",
+      "description": "经典车间调度问题，假设每个工序只能在指定的一台机器上加工。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      }
+    },
+    {
+      "name": "Hybrid Algorithm (HA)",
+      "type": "Algorithm",
+      "core_mechanism": "遗传算法与禁忌搜索的混合框架",
+      "search_mechanism": "全局探索(GA)与局部开发(TS)协同",
+      "confidence": 1.0,
+      "evidence_sentence": "an effective hybrid algorithm (HA) which hybridizes the genetic algorithm (GA) and tabu search (TS) has been proposed for the FJSP with the objective to minimize the makespan.",
+      "description": "结合GA全局搜索能力和TS局部搜索能力的混合启发式算法，用于平衡强化与多样化。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      }
+    },
+    {
+      "name": "Genetic Algorithm (GA)",
+      "type": "Algorithm",
+      "core_mechanism": "基于种群进化的交叉、变异与选择操作",
+      "search_mechanism": "全局探索(Exploration)",
+      "confidence": 1.0,
+      "evidence_sentence": "The GA which has powerful global searching ability is utilized to perform exploration",
+      "description": "具有强大全局搜索能力的进化算法，负责在解空间中进行广泛探索。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      }
+    },
+    {
+      "name": "Tabu Search (TS)",
+      "type": "Algorithm",
+      "core_mechanism": "基于邻域结构的引导式局部搜索与禁忌表机制",
+      "search_mechanism": "局部开发(Exploitation)",
+      "confidence": 1.0,
+      "evidence_sentence": "TS which has good local searching ability is applied to perform exploitation.",
+      "description": "具有良好局部搜索能力的引导式局部搜索算法，负责在优质解附近进行精细开发。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      }
+    },
+    {
+      "name": "Makespan Minimization",
+      "type": "Objective",
+      "confidence": 1.0,
+      "evidence_sentence": "objective to minimize the makespan.",
+      "description": "最小化最大完工时间，即所有工序完成时间的最大值。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      }
+    },
+    {
+      "name": "Encoding Method & Genetic Operators & Neighborhood Structure",
+      "type": "Mechanism",
+      "confidence": 1.0,
+      "evidence_sentence": "In order to solve the FJSP effectively, effective encoding method, genetic operators and neighborhood structure are used in this method.",
+      "description": "支撑HA求解FJSP的核心组件，包括编码策略、遗传算子及邻域结构定义。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "Solves",
+      "description": "HA被提出专门用于求解FJSP问题"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Encoding Method & Genetic Operators & Neighborhood Structure",
+      "type": "UsesMechanism",
+      "description": "HA依赖有效的编码方法、遗传算子和邻域结构来实现高效求解"
+    },
+    {
+      "source": "Genetic Algorithm (GA)",
+      "target": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "AppliedTo",
+      "description": "GA利用其强大的全局探索能力应用于FJSP求解过程"
+    },
+    {
+      "source": "Tabu Search (TS)",
+      "target": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "AppliedTo",
+      "description": "TS利用其良好的局部开发能力应用于FJSP求解过程"
+    }
+  ],
+  "stats": {
+    "total_entities": 7,
+    "total_relations": 4,
+    "entities_by_type": {
+      "Problem": 2,
+      "Algorithm": 3,
+      "Objective": 1,
+      "Mechanism": 1
+    },
+    "low_confidence_count": 0
+  }
+}

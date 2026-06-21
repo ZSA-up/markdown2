@@ -1,0 +1,1728 @@
+{
+  "source": "output\\2\\2.md",
+  "extracted_at": "2026-06-21T15:21:54.427841",
+  "entities": [
+    {
+      "name": "FJ| | ",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ| | ",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Flexible job-shop scheduling problem (FJSP)",
+      "description": "语义正确但原文未使用Graham三参数符号格式，根据领域知识转换为标准符号，beta和gamma参数原文未明确给出故留空。"
+    },
+    {
+      "name": "J| | ",
+      "type": "Problem",
+      "alpha_beta_gamma": "J| | ",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "classical Job-shop scheduling Problem (JSP)",
+      "description": "语义正确但原文未使用Graham三参数符号格式，根据领域知识转换为标准符号，beta和gamma参数原文未明确给出故留空。"
+    },
+    {
+      "name": "FJ|dyn,ni| ",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ|dyn,ni| ",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "dynamic FJSP with new job insertion",
+      "description": "语义正确但原文未使用Graham三参数符号格式，根据领域知识将'dynamic'和'new job insertion'转换为beta参数dyn和ni，gamma参数原文未明确给出故留空。"
+    },
+    {
+      "name": "HPGA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Genetic Algorithm",
+      "search_mechanism": "local tabu search",
+      "confidence": 1.0,
+      "evidence_sentence": "we design an improved hybrid genetic algorithm with parallel acceleration (HFGA) for dynamic FJSP with new job insertion, which can further speed up the execution of each operator including selection, crossover, mutation and local search. the proposed HPGA algorithm first goes through the process of genetic algorithm with the steps of coding, population initialization and evolution, to get the next generation of population continuously. In the meanwhile, the tabu search will be carried out 5 times every 100 generations until the end of the evolutionary process.",
+      "description": "Hybrid Parallel Genetic Algorithm. 原文标题明确命名HPGA，摘要中缩写为HFGA，为保持命名一致性统一采用HPGA。原文明确指出核心机制为遗传算法，搜索机制为局部禁忌搜索，在原文中有明确对应的操作算子描述。"
+    },
+    {
+      "name": "Genetic Algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Genetic Algorithm",
+      "search_mechanism": "Global Search",
+      "confidence": 1.0,
+      "evidence_sentence": "Genetic algorithm (GA) can evaluate multiple solutions in the problem search space globally at the same time, and it is not easy to fall into local optimal point. The crossover process occurs between two individuals which aims to generate new individuals and expand the search scope to avoid falling into the local optimal solution.",
+      "description": "GA evaluates multiple solutions globally"
+    },
+    {
+      "name": "Tabu Search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Tabu Search",
+      "search_mechanism": "Local Search",
+      "confidence": 1.0,
+      "evidence_sentence": "tabu search (TS) procedures; Besides, it is well-known that an FJSP instance can be also represented as a disjunctive graph [14] model when applying the graph theory like various neighborhood structure in tabu search algorithm. Tabu search (TS) is a heuristic random search algorithm. Compared with the vanilla GA, it adds some tabu lists to the local search",
+      "description": "原文明确提及的元启发式策略核心机制，作为流行混合算法的组成示例被提及。 TS uses neighborhood structure for local search."
+    },
+    {
+      "name": "Local Search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "Local Search",
+      "confidence": 1.0,
+      "evidence_sentence": "local search",
+      "description": "原文明确提及的搜索机制，作为HPGA加速执行的算子之一。"
+    },
+    {
+      "name": "job-shop scheduling problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "job-shop scheduling problem||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "traditional job-shop scheduling problem (JSP) [1] can be usually described as a set of jobs with multiple operations",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "flexible job-shop problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "flexible job-shop problem||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "recently popular flexible job-shop problem (FJSP) [2] can be seen as a generalization of JSP",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "hybrid flow-shop problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "hybrid flow-shop problem||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "such as hybrid flow-shop problem (HFSP) [6]",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "assembly shop problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "assembly shop problem||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "assembly shop problem (ASP)",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "re-entrant scheduling problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "re-entrant scheduling problem||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "re-entrant scheduling problem (RSP)",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "machine assignment problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "machine assignment problem||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "machine assignment problem (routing problem)",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "operations sequencing",
+      "type": "Problem",
+      "alpha_beta_gamma": "operations sequencing||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "operations sequencing (scheduling problem)",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "flexible manufacturing system scheduling problem",
+      "type": "Problem",
+      "alpha_beta_gamma": "flexible manufacturing system scheduling problem||",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "flexible manufacturing system (FMS) scheduling problem",
+      "description": "原文未提供Graham三参数符号，格式不规范，置信度0.5"
+    },
+    {
+      "name": "mixed integer programming",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "mixed integer programming",
+      "search_mechanism": "exact",
+      "confidence": 1.0,
+      "evidence_sentence": "exact such as mixed integer programming (MIP) [3] [4]",
+      "description": ""
+    },
+    {
+      "name": "evolutionary algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "evolutionary algorithm",
+      "search_mechanism": "approximate",
+      "confidence": 1.0,
+      "evidence_sentence": "approximate algorithms including evolutionary algorithm (EA) [5]",
+      "description": ""
+    },
+    {
+      "name": "swarm intelligence algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "swarm intelligence algorithm",
+      "search_mechanism": "approximate",
+      "confidence": 1.0,
+      "evidence_sentence": "swarm intelligence algorithm (SIA)",
+      "description": ""
+    },
+    {
+      "name": "heuristic dispatching rules",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "heuristic dispatching rules",
+      "search_mechanism": "approximation",
+      "confidence": 1.0,
+      "evidence_sentence": "approximation algorithms such as heuristic dispatching rules [8] [9]",
+      "description": ""
+    },
+    {
+      "name": "ant colony algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "ant colony algorithm",
+      "search_mechanism": "meta-heuristic",
+      "confidence": 1.0,
+      "evidence_sentence": "meta-heuristic algorithms including ant colony algorithm (ACO)",
+      "description": ""
+    },
+    {
+      "name": "particle swarm optimization",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "particle swarm optimization",
+      "search_mechanism": "meta-heuristic",
+      "confidence": 1.0,
+      "evidence_sentence": "particle swarm optimization (PSO)",
+      "description": ""
+    },
+    {
+      "name": "genetic algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "genetic algorithm",
+      "search_mechanism": "meta-heuristic",
+      "confidence": 1.0,
+      "evidence_sentence": "Since the genetic algorithm cannot directly deal with the parameters space of actual NP-hard problem",
+      "description": "原文明确提及的核心算法机制"
+    },
+    {
+      "name": "tabu search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "tabu search",
+      "search_mechanism": "meta-heuristic",
+      "confidence": 1.0,
+      "evidence_sentence": "tabu search (TS)",
+      "description": ""
+    },
+    {
+      "name": "FJm|new_job_insertions|C_max",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJm|new_job_insertions|C_max",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "dynamic flexible jobshop scheduling problem with new job insertions to minimizing maximum completion time i.e. makespan $C _ { m a x }$",
+      "description": "动态柔性作业车间调度问题（含新作业插入），目标为最小化最大完工时间"
+    },
+    {
+      "name": "FJm||-",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJm||-",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "adapt the FJSP with different sizes and process route",
+      "description": "标准柔性作业车间调度问题，目标未在原文该句中明确指定"
+    },
+    {
+      "name": "Genetic Algorithm (GA)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Genetic Algorithm",
+      "search_mechanism": "Global Search",
+      "confidence": 1.0,
+      "evidence_sentence": "genetic algorithm (GA) as a versatile metaheuristic algorithm",
+      "description": "通用元启发式遗传算法"
+    },
+    {
+      "name": "Improved Genetic Algorithm with Parallel Acceleration (HPGA)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Genetic Algorithm",
+      "search_mechanism": "Parallel Global Search",
+      "confidence": 1.0,
+      "evidence_sentence": "improved genetic algorithm with parallel acceleration (HPGA)",
+      "description": "带并行加速的改进遗传算法"
+    },
+    {
+      "name": "Tabu Search (TS)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Tabu Search",
+      "search_mechanism": "Local Search",
+      "confidence": 1.0,
+      "evidence_sentence": "tabu search (TS) method can be applied for some local elite individuals",
+      "description": "禁忌搜索算法，用于局部精英个体选择"
+    },
+    {
+      "name": "Greedy Decoding Method with Idle Insertion",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Greedy Strategy",
+      "search_mechanism": "Local Search",
+      "confidence": 1.0,
+      "evidence_sentence": "greedy decoding method with idle insertion",
+      "description": "带空闲插入的贪婪解码方法"
+    },
+    {
+      "name": "Hybrid Global and Local Selection Method",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Hybrid Selection",
+      "search_mechanism": "Global and Local Search",
+      "confidence": 1.0,
+      "evidence_sentence": "hybrid global selection (GS) and local selection (LS) method",
+      "description": "混合全局与局部选择方法，用于生成初始种群"
+    },
+    {
+      "name": "Preserving Order-based Crossover (POX)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Crossover",
+      "search_mechanism": "Recombination Search",
+      "confidence": 1.0,
+      "evidence_sentence": "preserving order-based crossover (POX)",
+      "description": "保留顺序的交叉算子"
+    },
+    {
+      "name": "Multipoint Variation (MPV)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Mutation",
+      "search_mechanism": "Local Search",
+      "confidence": 1.0,
+      "evidence_sentence": "multipoint variation (MPV) technique",
+      "description": "多点变异算子"
+    },
+    {
+      "name": "Dispatching Rules",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Dispatching Rules",
+      "search_mechanism": "Greedy Search",
+      "confidence": 1.0,
+      "evidence_sentence": "traditional priori-based dispatching rules; Efficient Dispatching Rules for Dynamic Job Shop Scheduling",
+      "description": "传统基于先验的调度规则 / 调度规则/派工规则"
+    },
+    {
+      "name": "Greedy Strategy considering Machine Workload",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Greedy Strategy",
+      "search_mechanism": "Local Search",
+      "confidence": 1.0,
+      "evidence_sentence": "a greedy strategy considering machine workload is applied to generate the initial population",
+      "description": "考虑机器负载的贪婪策略，用于生成初始种群"
+    },
+    {
+      "name": "Dynamic Scheduling Mechanism",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Dynamic Scheduling",
+      "search_mechanism": "Reactive Search",
+      "confidence": 1.0,
+      "evidence_sentence": "we design a dynamic scheduling mechanism to deal with new job insertions",
+      "description": "动态调度机制，用于处理新作业插入"
+    },
+    {
+      "name": "Parallelism Technique",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Parallel Computing",
+      "search_mechanism": "Parallel Search",
+      "confidence": 1.0,
+      "evidence_sentence": "we apply a parallelism technique for GA operators to accelerate algorithm execution",
+      "description": "并行技术，用于加速GA算子执行"
+    },
+    {
+      "name": "Precedence Constraint",
+      "type": "Constraint",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "The binary relation symbol → refers to precedence (consecutive) constraint",
+      "description": "工序先后约束"
+    },
+    {
+      "name": "No Preemption Constraint",
+      "type": "Constraint",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "preemption is not allowed",
+      "description": "不可抢占约束"
+    },
+    {
+      "name": "Machine Capacity Constraint",
+      "type": "Constraint",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Each machine can only process one job at a time",
+      "description": "机器容量约束（同一时刻只能加工一个作业）"
+    },
+    {
+      "name": "FJ||C_max",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ||C_max",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "In this scenario, the optimization goal of FJSP will be how to assign all operations to their compatible machines, and determine the sequence of each operation $O _ { i , j }$ i.e. starting time $s _ { i , j }$ on each machine, for minimizing the final makespan $C _ { m a x }$ described by Equation 1). we first solve the FJSP problem without new job insertion on a common dataset (Brandimarte MK01-MK10) listed in [15].",
+      "description": "Static Flexible Job-Shop Scheduling Problem minimizing makespan"
+    },
+    {
+      "name": "Disjunctive Graph",
+      "type": "Model",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Besides, it is well-known that an FJSP instance can be also represented as a disjunctive graph [14] model when applying the graph theory like various neighborhood structure in tabu search algorithm.",
+      "description": "Graph model for FJSP instances"
+    },
+    {
+      "name": "Makespan",
+      "type": "Objective",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "In this scenario, the optimization goal of FJSP will be how to assign all operations to their compatible machines, and determine the sequence of each operation $O _ { i , j }$ i.e. starting time $s _ { i , j }$ on each machine, for minimizing the final makespan $C _ { m a x }$ described by Equation 1).",
+      "description": "Minimizing the final completion time"
+    },
+    {
+      "name": "3x3 FJSP instance",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Let $P \\times Q$ denotes an FJSP instance with P jobs and Q machines, then a standard 3×3 FJSP is shown in Table.1.",
+      "description": "Non-standard illustrative benchmark instance"
+    },
+    {
+      "name": "FJSP",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "In FJSP, each solution is usually encoded using two binary strings i.e. OS and MS.",
+      "description": "语义正确指代柔性作业车间调度问题，但原文未提供包含两个竖线的Graham三参数规范格式，故置信度降为0.5"
+    },
+    {
+      "name": "greedy strategy with idle insertion",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "贪心策略",
+      "search_mechanism": "空闲插入",
+      "confidence": 1.0,
+      "evidence_sentence": "the decoding process can be conducted using a common greedy strategy with idle insertion",
+      "description": "原文明确指出的解码机制，包含核心机制与搜索/插入机制"
+    },
+    {
+      "name": "G-MPS algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "G-MPS算法",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "we add a greedy method similar to multi-machine scheduling G-MPS algorithm",
+      "description": "原文明确提及用于种群初始化的算法机制"
+    },
+    {
+      "name": "hybrid elite and tournament strategy",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "混合精英与锦标赛策略",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "In this paper, we adopt a hybrid elite and tournament strategy to make choices.",
+      "description": "原文明确提及的选择机制"
+    },
+    {
+      "name": "FJSP||Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP||Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "our proposed hybrid genetic algorithm with parallel acceleration (HPGA) on FJSP",
+      "description": "To minimize 𝐶𝑚𝑎𝑥 , it must be effective to optimize the processing order and target machines on this path."
+    },
+    {
+      "name": "Hybrid genetic algorithm with parallel acceleration",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Genetic Algorithm, Tabu Search",
+      "search_mechanism": "global search, local search",
+      "confidence": 1.0,
+      "evidence_sentence": "our proposed hybrid genetic algorithm with parallel acceleration (HPGA) on FJSP consists of three main modules including the parallel GA circulation, TS optimization based on critical paths of disjunctive graph",
+      "description": ""
+    },
+    {
+      "name": "Precedence Operation Crossover",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Crossover",
+      "search_mechanism": "global search",
+      "confidence": 1.0,
+      "evidence_sentence": "there are two kinds of crossover methods for OS string, including POX (Precedence Operation Crossover) and JBX (Job-Based Crossover), both of which can maintain the feasible solutions by exchanging a fixed proportion of genes.",
+      "description": ""
+    },
+    {
+      "name": "Job-Based Crossover",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Crossover",
+      "search_mechanism": "global search",
+      "confidence": 1.0,
+      "evidence_sentence": "there are two kinds of crossover methods for OS string, including POX (Precedence Operation Crossover) and JBX (Job-Based Crossover), both of which can maintain the feasible solutions by exchanging a fixed proportion of genes.",
+      "description": ""
+    },
+    {
+      "name": "Swapping mutation",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Mutation",
+      "search_mechanism": "local search",
+      "confidence": 1.0,
+      "evidence_sentence": "we use swapping mutation (SM) and neighborhood mutation (NM) on OS string, The SM method randomly choose two different locations and exchange them",
+      "description": ""
+    },
+    {
+      "name": "Neighborhood mutation",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Mutation",
+      "search_mechanism": "neighborhood search",
+      "confidence": 1.0,
+      "evidence_sentence": "we use swapping mutation (SM) and neighborhood mutation (NM) on OS string, The SM method randomly choose two different locations and exchange them, while the NM choose multiple locations.",
+      "description": ""
+    },
+    {
+      "name": "FJ|r_j|C_max",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ|r_j|C_max",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "a dynamic FJSP dataset* with new job insertion is considered in our paper.",
+      "description": "Dynamic Flexible Job Shop Scheduling Problem with release times (new job insertion) minimizing makespan"
+    },
+    {
+      "name": "GA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "genetic algorithm",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "vanilla GA [12]",
+      "description": "Vanilla Genetic Algorithm"
+    },
+    {
+      "name": "TS",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "tabu search",
+      "search_mechanism": "neighborhood search",
+      "confidence": 1.0,
+      "evidence_sentence": "tabu search is also a neighborhood search on a single instance",
+      "description": "Tabu Search"
+    },
+    {
+      "name": "MK01-MK10",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Brandimarte MK01-MK10",
+      "description": "Standard Brandimarte dataset for FJSP"
+    },
+    {
+      "name": "dynamic FJSP dataset* (non-standard)",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "a dynamic FJSP dataset* with new job insertion is considered in our paper.",
+      "description": "Non-standard dynamic FJSP dataset with new job insertion"
+    },
+    {
+      "name": "FJSP|static|Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP|static|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Table 2: Experiment results on static FJSP",
+      "description": "静态柔性作业车间调度问题，目标为最小化最大完工时间"
+    },
+    {
+      "name": "FJSP|dynamic|Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP|dynamic|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Table 3: Experiment results on dynamic FJSP",
+      "description": "动态柔性作业车间调度问题，目标为最小化最大完工时间"
+    },
+    {
+      "name": "Vanilla GA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Genetic Algorithm",
+      "search_mechanism": "N/A",
+      "confidence": 1.0,
+      "evidence_sentence": "Vanilla GA [12]",
+      "description": "基础遗传算法"
+    },
+    {
+      "name": "Best [15]",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "Unknown",
+      "search_mechanism": "Unknown",
+      "confidence": 1.0,
+      "evidence_sentence": "Best [15]",
+      "description": "文献[15]中的最佳算法"
+    },
+    {
+      "name": "MK",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "MK01 | 10×6 | 40 | 40 | 40 | 0",
+      "description": "标准测试集MK系列（包含MK01-MK10）"
+    },
+    {
+      "name": "01.txt-10.txt",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "01.txt | 10×6 | 43.1 | - | 1 | 42.0 | | | 42.5 | | | 41.0 | | 1",
+      "description": "非标准Benchmark（动态FJSP测试集）"
+    },
+    {
+      "name": "FJ|r_j,insert|C_max",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ|r_j,insert|C_max",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "dynamic flexible job-shop scheduling problem with new job insertions",
+      "description": "语义正确但原文未使用Graham三参数标准符号格式，根据调度领域常识转换：FJ代表柔性作业车间，r_j/insert代表动态新工件插入，C_max代表最大完工时间目标"
+    },
+    {
+      "name": "vanilla GA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "genetic algorithm",
+      "search_mechanism": "null",
+      "confidence": 1.0,
+      "evidence_sentence": "the results of HPGA are better than the vanilla GA",
+      "description": "原文明确提及作为对比的基础遗传算法"
+    },
+    {
+      "name": "greedy strategy",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "greedy strategy",
+      "search_mechanism": "null",
+      "confidence": 1.0,
+      "evidence_sentence": "a greedy strategy considering machine workload is applied to generate the initial population",
+      "description": "原文明确提及用于生成初始种群的贪婪策略"
+    },
+    {
+      "name": "local tabu search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "tabu search",
+      "search_mechanism": "local search",
+      "confidence": 1.0,
+      "evidence_sentence": "the local tabu search is taken into account to find higher quality solutions",
+      "description": "原文明确提及局部禁忌搜索作为提升解质量的机制"
+    },
+    {
+      "name": "new FJSP dataset (Non-standard)",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "In this experiment, we use a new FJSP dataset",
+      "description": "原文明确提及使用新数据集，非标准测试库，按规则标记为Non-standard"
+    },
+    {
+      "name": "two dedicated datasets (Non-standard)",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Experimental results on two dedicated datasets demonstrate",
+      "description": "原文明确提及两个专用数据集，非标准测试库，按规则标记为Non-standard"
+    },
+    {
+      "name": "J|dyn|Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "J|dyn|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Efficient Dispatching Rules for Dynamic Job Shop Scheduling",
+      "description": "动态作业车间调度问题，原文未显式提供Graham三参数符号，根据语义推断为J|dyn|Cmax"
+    },
+    {
+      "name": "FJ|seq_flex|Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ|seq_flex|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "the flexible job shop scheduling problem with sequencing flexibility",
+      "description": "具有排序柔性的柔性作业车间调度问题，原文未显式提供Graham符号，根据语义推断"
+    },
+    {
+      "name": "List scheduling and beam search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "List scheduling",
+      "search_mechanism": "beam search",
+      "confidence": 1.0,
+      "evidence_sentence": "List scheduling and beam search methods for the flexible job shop scheduling problem with sequencing flexibility",
+      "description": "列表调度与束搜索方法"
+    },
+    {
+      "name": "FJ||Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ||Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "flexible job shop scheduling problem",
+      "description": "经典柔性作业车间调度问题，原文未显式提供Graham符号，根据语义推断"
+    },
+    {
+      "name": "heuristic algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "heuristic algorithm",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "A heuristic algorithm for solving flexible job shop scheduling problem",
+      "description": "启发式算法"
+    },
+    {
+      "name": "FJ|large-scale|Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ|large-scale|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "large-scale flexible job shop scheduling problems",
+      "description": "大规模柔性作业车间调度问题，原文未显式提供Graham符号，根据语义推断"
+    },
+    {
+      "name": "integrated search heuristic",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "heuristic",
+      "search_mechanism": "integrated search",
+      "confidence": 1.0,
+      "evidence_sentence": "An integrated search heuristic for large-scale flexible job shop scheduling problems",
+      "description": "集成搜索启发式算法"
+    },
+    {
+      "name": "FJ|multiobj,constr|Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJ|multiobj,constr|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "multiobjective scheduling constrained flexible job shop",
+      "description": "多目标受约束柔性作业车间调度问题，原文未显式提供Graham符号，根据语义推断"
+    },
+    {
+      "name": "genetic algorithm with Tabu Search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "genetic algorithm",
+      "search_mechanism": "Tabu Search",
+      "confidence": 1.0,
+      "evidence_sentence": "A genetic algorithm with Tabu Search for multiobjective scheduling constrained flexible job shop",
+      "description": "结合禁忌搜索的遗传算法"
+    },
+    {
+      "name": "efficient genetic algorithm",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "genetic algorithm",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "An efficient genetic algorithm for flexible job-shop scheduling problem",
+      "description": "高效遗传算法"
+    },
+    {
+      "name": "J|dyn,multiobj|Cmax",
+      "type": "Problem",
+      "alpha_beta_gamma": "J|dyn,multiobj|Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "a multi-objective dynamic job shop scheduling problem",
+      "description": "多目标动态作业车间调度问题，原文未显式提供Graham符号，根据语义推断"
+    },
+    {
+      "name": "hybrid genetic algorithm and Tabu Search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "genetic algorithm",
+      "search_mechanism": "Tabu Search",
+      "confidence": 1.0,
+      "evidence_sentence": "A hybrid genetic algorithm and tabu search for a multi-objective dynamic job shop scheduling problem",
+      "description": "混合遗传算法与禁忌搜索"
+    },
+    {
+      "name": "effective hybrid genetic algorithm and Tabu Search",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "genetic algorithm",
+      "search_mechanism": "Tabu Search",
+      "confidence": 1.0,
+      "evidence_sentence": "An effective hybrid genetic algorithm and tabu search for flexible job shop scheduling problem",
+      "description": "有效的混合遗传算法与禁忌搜索"
+    }
+  ],
+  "relations": [
+    {
+      "source": "HPGA",
+      "target": "FJ|dyn,ni| ",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA算法专为解决带有新作业插入的动态柔性作业车间调度问题而设计。"
+    },
+    {
+      "source": "FJ| | ",
+      "target": "J| | ",
+      "type": "VariantOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出FJSP是经典JSP的变体。"
+    },
+    {
+      "source": "HPGA",
+      "target": "Local Search",
+      "type": "Accelerates",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出HPGA的并行加速可以加快局部搜索等算子的执行速度。"
+    },
+    {
+      "source": "HPGA",
+      "target": "Genetic Algorithm",
+      "type": "Combines",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA是一种改进的混合遗传算法，其核心机制包含遗传算法。"
+    },
+    {
+      "source": "flexible job-shop problem",
+      "target": "job-shop scheduling problem",
+      "type": "GeneralizationOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "FJSP是JSP的泛化"
+    },
+    {
+      "source": "mixed integer programming",
+      "target": "hybrid flow-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "mixed integer programming",
+      "target": "assembly shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "mixed integer programming",
+      "target": "re-entrant scheduling problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "mixed integer programming",
+      "target": "job-shop scheduling problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "mixed integer programming",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "evolutionary algorithm",
+      "target": "hybrid flow-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "evolutionary algorithm",
+      "target": "assembly shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "evolutionary algorithm",
+      "target": "re-entrant scheduling problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "evolutionary algorithm",
+      "target": "job-shop scheduling problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "evolutionary algorithm",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "swarm intelligence algorithm",
+      "target": "hybrid flow-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "swarm intelligence algorithm",
+      "target": "assembly shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "swarm intelligence algorithm",
+      "target": "re-entrant scheduling problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "swarm intelligence algorithm",
+      "target": "job-shop scheduling problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "swarm intelligence algorithm",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "heuristic dispatching rules",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "ant colony algorithm",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "particle swarm optimization",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "genetic algorithm",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "tabu search",
+      "target": "flexible job-shop problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "heuristic dispatching rules",
+      "target": "machine assignment problem",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "tabu search",
+      "target": "operations sequencing",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "flexible job-shop problem",
+      "target": "machine assignment problem",
+      "type": "HasSubProblem",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "flexible job-shop problem",
+      "target": "operations sequencing",
+      "type": "HasSubProblem",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": ""
+    },
+    {
+      "source": "Improved Genetic Algorithm with Parallel Acceleration (HPGA)",
+      "target": "FJm|new_job_insertions|C_max",
+      "type": "Solve",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA用于求解动态柔性作业车间调度问题（含新作业插入）以最小化最大完工时间"
+    },
+    {
+      "source": "Genetic Algorithm (GA)",
+      "target": "FJm||-",
+      "type": "Solve",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "GA被调整以适应不同规模和工艺路线的FJSP"
+    },
+    {
+      "source": "Tabu Search (TS)",
+      "target": "Genetic Algorithm (GA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "在GA的选择过程中，TS被应用于部分局部精英个体"
+    },
+    {
+      "source": "Tabu Search (TS)",
+      "target": "Improved Genetic Algorithm with Parallel Acceleration (HPGA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "在HPGA的个体选择阶段考虑了局部TS技术"
+    },
+    {
+      "source": "Greedy Decoding Method with Idle Insertion",
+      "target": "Genetic Algorithm (GA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "贪婪解码方法使GA能够搜索最有希望的解"
+    },
+    {
+      "source": "Hybrid Global and Local Selection Method",
+      "target": "Genetic Algorithm (GA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "采用混合全局和局部选择方法为GA生成更高质量的初始种群"
+    },
+    {
+      "source": "Preserving Order-based Crossover (POX)",
+      "target": "Genetic Algorithm (GA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "GA使用POX技术维持稳定合法的子代种群"
+    },
+    {
+      "source": "Multipoint Variation (MPV)",
+      "target": "Genetic Algorithm (GA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "GA使用MPV技术维持稳定合法的子代种群"
+    },
+    {
+      "source": "Greedy Strategy considering Machine Workload",
+      "target": "Improved Genetic Algorithm with Parallel Acceleration (HPGA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA应用考虑机器负载的贪婪策略生成初始种群"
+    },
+    {
+      "source": "Dynamic Scheduling Mechanism",
+      "target": "Improved Genetic Algorithm with Parallel Acceleration (HPGA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA设计了动态调度机制以处理新作业插入"
+    },
+    {
+      "source": "Parallelism Technique",
+      "target": "Improved Genetic Algorithm with Parallel Acceleration (HPGA)",
+      "type": "ComponentOf",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA应用并行技术加速GA算子执行"
+    },
+    {
+      "source": "FJm|new_job_insertions|C_max",
+      "target": "Precedence Constraint",
+      "type": "HasConstraint",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "FJSP必须满足工序先后约束"
+    },
+    {
+      "source": "FJm|new_job_insertions|C_max",
+      "target": "No Preemption Constraint",
+      "type": "HasConstraint",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "FJSP不允许抢占"
+    },
+    {
+      "source": "FJm|new_job_insertions|C_max",
+      "target": "Machine Capacity Constraint",
+      "type": "HasConstraint",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "FJSP中每台机器同一时刻只能加工一个作业"
+    },
+    {
+      "source": "Genetic Algorithm",
+      "target": "FJ||C_max",
+      "type": "Solve",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "GA is applied to solve FJSP for minimizing makespan"
+    },
+    {
+      "source": "Tabu Search",
+      "target": "FJ||C_max",
+      "type": "Solve",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "TS is applied to solve FJSP using neighborhood structures"
+    },
+    {
+      "source": "FJ||C_max",
+      "target": "Disjunctive Graph",
+      "type": "RepresentAs",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "FJSP instance can be represented as a disjunctive graph"
+    },
+    {
+      "source": "Genetic Algorithm",
+      "target": "Makespan",
+      "type": "FitnessFunction",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "GA uses makespan as the fitness of the corresponding individual"
+    },
+    {
+      "source": "FJ||C_max",
+      "target": "Makespan",
+      "type": "Optimize",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "The optimization goal of FJSP is minimizing the final makespan"
+    },
+    {
+      "source": "genetic algorithm",
+      "target": "FJSP",
+      "type": "Solve",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "遗传算法用于解决FJSP问题（结合上下文编码部分）"
+    },
+    {
+      "source": "greedy strategy with idle insertion",
+      "target": "genetic algorithm",
+      "type": "DecodeFor",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "该贪心策略用于遗传算法的解码过程"
+    },
+    {
+      "source": "G-MPS algorithm",
+      "target": "genetic algorithm",
+      "type": "InitializeFor",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "G-MPS算法的贪心方法用于遗传算法的种群初始化"
+    },
+    {
+      "source": "hybrid elite and tournament strategy",
+      "target": "genetic algorithm",
+      "type": "SelectFor",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "混合精英与锦标赛策略用于遗传算法的选择过程"
+    },
+    {
+      "source": "Hybrid genetic algorithm with parallel acceleration",
+      "target": "FJSP||Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA solves FJSP to minimize Cmax"
+    },
+    {
+      "source": "Tabu Search",
+      "target": "FJSP||Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "TS is applied for FJSP"
+    },
+    {
+      "source": "Hybrid genetic algorithm with parallel acceleration",
+      "target": "Genetic Algorithm",
+      "type": "Contains",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA contains GA circulation"
+    },
+    {
+      "source": "Hybrid genetic algorithm with parallel acceleration",
+      "target": "Tabu Search",
+      "type": "Contains",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA contains TS optimization"
+    },
+    {
+      "source": "Hybrid genetic algorithm with parallel acceleration",
+      "target": "Precedence Operation Crossover",
+      "type": "Uses",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA uses POX equally"
+    },
+    {
+      "source": "Hybrid genetic algorithm with parallel acceleration",
+      "target": "Job-Based Crossover",
+      "type": "Uses",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA uses JBX equally"
+    },
+    {
+      "source": "Hybrid genetic algorithm with parallel acceleration",
+      "target": "Swapping mutation",
+      "type": "Uses",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA uses SM on OS string"
+    },
+    {
+      "source": "Hybrid genetic algorithm with parallel acceleration",
+      "target": "Neighborhood mutation",
+      "type": "Uses",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA uses NM on OS string"
+    },
+    {
+      "source": "HPGA",
+      "target": "MK01-MK10",
+      "type": "EvaluatedOn",
+      "benchmark": "MK01-MK10",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA evaluated on MK01-MK10 dataset without time statistics; maximum makespan gap vs best known is 12.3% but absolute makespan not provided in text for this specific algorithm comparison against vanilla GA to satisfy SuperiorTo rule requirements."
+    },
+    {
+      "source": "HPGA",
+      "target": "dynamic FJSP dataset* (non-standard)",
+      "type": "EvaluatedOn",
+      "benchmark": "dynamic FJSP dataset* (non-standard)",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA evaluated on the non-standard dynamic FJSP dataset with new job insertion; no specific makespan or cpu_time values provided in the text."
+    },
+    {
+      "source": "HPGA",
+      "target": "GA",
+      "type": "Hybridizes",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA incorporates the genetic algorithm process as its core mechanism."
+    },
+    {
+      "source": "HPGA",
+      "target": "TS",
+      "type": "Hybridizes",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA incorporates tabu search as its search mechanism, carried out every 100 generations."
+    },
+    {
+      "source": "HPGA",
+      "target": "FJ||C_max",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA solves the static FJSP problem without new job insertion."
+    },
+    {
+      "source": "HPGA",
+      "target": "FJ|r_j|C_max",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA solves the dynamic FJSP problem with new job insertion."
+    },
+    {
+      "source": "HPGA",
+      "target": "Vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "MK02, MK04",
+      "makespan": 28.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA在MK02上makespan为28，优于Vanilla GA的29；HPGA在MK04上makespan为62，优于Vanilla GA的67"
+    },
+    {
+      "source": "Best [15]",
+      "target": "HPGA",
+      "type": "SuperiorTo",
+      "benchmark": "MK06",
+      "makespan": 57.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 12.3,
+      "description": "Best [15]在MK02上makespan为26，优于HPGA的28，Gap为7.7%；Best [15]在MK06上makespan为57，优于HPGA的64，Gap为12.3%"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "HPGA",
+      "type": "SuperiorTo",
+      "benchmark": "01.txt-10.txt",
+      "makespan": 55.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA在08.txt上Optimum In1为55.0，优于HPGA的56.0"
+    },
+    {
+      "source": "HPGA",
+      "target": "MK",
+      "type": "EvaluatedOn",
+      "benchmark": "MK01",
+      "makespan": 40.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA在MK01上评估，makespan为40"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "MK",
+      "type": "EvaluatedOn",
+      "benchmark": "MK01",
+      "makespan": 40.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA在MK01上评估，makespan为40"
+    },
+    {
+      "source": "Best [15]",
+      "target": "MK",
+      "type": "EvaluatedOn",
+      "benchmark": "MK01",
+      "makespan": 40.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Best [15]在MK01上评估，makespan为40"
+    },
+    {
+      "source": "HPGA",
+      "target": "01.txt-10.txt",
+      "type": "EvaluatedOn",
+      "benchmark": "01.txt",
+      "makespan": 41.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HPGA在01.txt上评估，Optimum In1为41.0"
+    },
+    {
+      "source": "Vanilla GA",
+      "target": "01.txt-10.txt",
+      "type": "EvaluatedOn",
+      "benchmark": "01.txt",
+      "makespan": 42.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "Vanilla GA在01.txt上评估，Optimum In1为42.0"
+    },
+    {
+      "source": "HPGA",
+      "target": "vanilla GA",
+      "type": "SuperiorTo",
+      "benchmark": "new FJSP dataset (Non-standard)",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文仅定性说明更好，未提供具体makespan或improvement_pct数值（表格数据缺失）"
+    },
+    {
+      "source": "HPGA",
+      "target": "two dedicated datasets (Non-standard)",
+      "type": "EvaluatedOn",
+      "benchmark": "two dedicated datasets (Non-standard)",
+      "makespan": 0.0,
+      "cpu_time": 80.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出在两个专用数据集上评估，且所有算法固定运行时间为80秒"
+    },
+    {
+      "source": "HPGA",
+      "target": "new FJSP dataset (Non-standard)",
+      "type": "EvaluatedOn",
+      "benchmark": "new FJSP dataset (Non-standard)",
+      "makespan": 0.0,
+      "cpu_time": 80.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出在新FJSP数据集上评估，且所有算法固定运行时间为80秒"
+    },
+    {
+      "source": "vanilla GA",
+      "target": "new FJSP dataset (Non-standard)",
+      "type": "EvaluatedOn",
+      "benchmark": "new FJSP dataset (Non-standard)",
+      "makespan": 0.0,
+      "cpu_time": 80.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出所有算法（包含vanilla GA）在新FJSP数据集上固定运行80秒"
+    },
+    {
+      "source": "HPGA",
+      "target": "FJ|r_j,insert|C_max",
+      "type": "Solve",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出HPGA用于解决动态柔性作业车间调度问题"
+    },
+    {
+      "source": "HPGA",
+      "target": "greedy strategy",
+      "type": "Utilize",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出HPGA应用了贪婪策略生成初始种群"
+    },
+    {
+      "source": "HPGA",
+      "target": "local tabu search",
+      "type": "Utilize",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文明确指出HPGA采用了局部禁忌搜索寻找更高质量解"
+    },
+    {
+      "source": "Dispatching Rules",
+      "target": "J|dyn|Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出Dispatching Rules用于解决Dynamic Job Shop Scheduling"
+    },
+    {
+      "source": "List scheduling and beam search",
+      "target": "FJ|seq_flex|Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出该算法用于解决具有sequencing flexibility的FJSP"
+    },
+    {
+      "source": "heuristic algorithm",
+      "target": "FJ||Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出heuristic algorithm用于解决flexible job shop scheduling problem"
+    },
+    {
+      "source": "integrated search heuristic",
+      "target": "FJ|large-scale|Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出该算法用于解决large-scale flexible job shop scheduling problems"
+    },
+    {
+      "source": "genetic algorithm with Tabu Search",
+      "target": "FJ|multiobj,constr|Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出该算法用于解决multiobjective scheduling constrained flexible job shop"
+    },
+    {
+      "source": "efficient genetic algorithm",
+      "target": "FJ||Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出该算法用于解决flexible job-shop scheduling problem"
+    },
+    {
+      "source": "hybrid genetic algorithm and Tabu Search",
+      "target": "J|dyn,multiobj|Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出该算法用于解决multi-objective dynamic job shop scheduling problem"
+    },
+    {
+      "source": "effective hybrid genetic algorithm and Tabu Search",
+      "target": "FJ||Cmax",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0.0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文标题明确指出该算法用于解决flexible job shop scheduling problem"
+    }
+  ]
+}

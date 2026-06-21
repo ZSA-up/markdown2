@@ -1,0 +1,241 @@
+{
+  "nodes": [
+    {
+      "name": "FJSP",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP|dynamic, new job insertion|Cmax",
+      "core_mechanism": null,
+      "search_mechanism": null,
+      "confidence": 0.75,
+      "evidence_sentence": "In this paper, we design an improved hybrid genetic algorithm with parallel acceleration (HFGA) for dynamic FJSP with new job insertion, which can further speed up the execution of each operator including selection, crossover, mutation and local search.",
+      "description": "柔性作业车间调度问题，考虑新工件插入等动态事件，需同时处理机器选择与工序排序。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 0.5,
+        "original_confidence": 1.0
+      },
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.701792"
+    },
+    {
+      "name": "JSP",
+      "type": "Problem",
+      "alpha_beta_gamma": "JSP||Cmax",
+      "core_mechanism": null,
+      "search_mechanism": null,
+      "confidence": 1.0,
+      "evidence_sentence": "traditional job-shop scheduling problem (JSP) [1] can be usually described as a set of jobs with multiple operations, which need be processed on respective compatible machines in predefined sequences.",
+      "description": "经典作业车间调度问题，工序加工机器固定，仅优化排序。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      },
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.701817"
+    },
+    {
+      "name": "HPGA",
+      "type": "Algorithm",
+      "alpha_beta_gamma": null,
+      "core_mechanism": "Parallel acceleration of genetic operators (selection, crossover, mutation) and local search execution",
+      "search_mechanism": "Hybrid meta-heuristic combining global evolutionary search with local refinement in an integrated framework",
+      "confidence": 1.0,
+      "evidence_sentence": "we design an improved hybrid genetic algorithm with parallel acceleration (HFGA) for dynamic FJSP with new job insertion, which can further speed up the execution of each operator including selection, crossover, mutation and local search.",
+      "description": "带并行加速的改进混合遗传算法（摘要中笔误为HFGA，标题为HPGA），用于加速各算子执行。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      },
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.701831"
+    },
+    {
+      "name": "Genetic Algorithm (GA)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": null,
+      "core_mechanism": "Dual-vector chromosome encoding (machine selection & operation sequence), population initialization, and genetic operators",
+      "search_mechanism": "Population-based evolutionary search guided by fitness evaluation and greedy decoding with idle insertion",
+      "confidence": 1.0,
+      "evidence_sentence": "For example, [14] coded the FJSP chromosome with two vectors: (1) machine selection vector and (2) operation sequence vector.",
+      "description": "通用元启发式算法，通过双向量编码和进化算子求解FJSP。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      },
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.701841"
+    },
+    {
+      "name": "Tabu Search (TS)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": null,
+      "core_mechanism": "Neighborhood exploration with tabu list restriction and aspiration criteria",
+      "search_mechanism": "Iterative local search avoiding cycling via short-term memory structures",
+      "confidence": 1.0,
+      "evidence_sentence": "meta-heuristic algorithms including ant colony algorithm (ACO), particle swarm optimization (PSO), genetic algorithm (GA) and tabu search (TS), etc. have been proposed for solving FJSP.",
+      "description": "基于记忆机制的局部搜索算法，常用于FJSP的机器分配或工序排序子问题。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      },
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.701849"
+    },
+    {
+      "name": "Integrated Approach",
+      "type": "Mechanism",
+      "alpha_beta_gamma": null,
+      "core_mechanism": null,
+      "search_mechanism": null,
+      "confidence": 1.0,
+      "evidence_sentence": "In contrast, integrated approaches solve routing and scheduling problems simultaneously.",
+      "description": "集成策略，同时求解机器分配（路由）与工序排序问题，理论上能获得更优解。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      },
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.701857"
+    },
+    {
+      "name": "Hierarchical Approach",
+      "type": "Mechanism",
+      "alpha_beta_gamma": null,
+      "core_mechanism": null,
+      "search_mechanism": null,
+      "confidence": 1.0,
+      "evidence_sentence": "The hierarchical approaches choose to divide FJSP into two sub-problems i.e. machine assignment problem (routing problem) and operations sequencing (scheduling problem), in order to resolve the difficulties in each one.",
+      "description": "分层策略，将FJSP分解为机器分配和工序排序两个子问题依次求解。",
+      "confidence_detail": {
+        "anchor_score": 1.0,
+        "pattern_score": 1.0,
+        "original_confidence": 1.0
+      },
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.701866"
+    }
+  ],
+  "edges": [
+    {
+      "source": "HPGA",
+      "target": "FJSP",
+      "type": "Solves",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "HPGA专门针对带新工件插入的动态FJSP设计。",
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.704953"
+    },
+    {
+      "source": "FJSP",
+      "target": "JSP",
+      "type": "SubClassOf",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "FJSP是JSP的泛化形式，增加了机器选择的灵活性。",
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.704985"
+    },
+    {
+      "source": "HPGA",
+      "target": "Genetic Algorithm (GA)",
+      "type": "UsesMechanism",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "HPGA以遗传算法为基础框架进行混合与并行化改进。",
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.705000"
+    },
+    {
+      "source": "Genetic Algorithm (GA)",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "GA被广泛调整并应用于求解不同规模和工艺路线的FJSP。",
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.705009"
+    },
+    {
+      "source": "Tabu Search (TS)",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "TS算法被应用于FJSP的排序子问题或集成求解中。",
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.705018"
+    },
+    {
+      "source": "Hierarchical Approach",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "分层策略应用于FJSP以降低求解复杂度。",
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.705027"
+    },
+    {
+      "source": "Integrated Approach",
+      "target": "FJSP",
+      "type": "AppliedTo",
+      "benchmark": null,
+      "makespan": null,
+      "cpu_time": null,
+      "improvement_pct": null,
+      "description": "集成策略应用于FJSP以同时优化路由与调度，获取更高质量解。",
+      "source_papers": [
+        "output\\2\\2.md"
+      ],
+      "created_at": "2026-06-15T21:04:19.705036"
+    }
+  ],
+  "metadata": {
+    "created_at": "2026-06-15T21:04:19.701442",
+    "updated_at": "2026-06-15T21:04:19.705737"
+  }
+}

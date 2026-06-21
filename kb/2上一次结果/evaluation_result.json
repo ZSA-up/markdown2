@@ -1,0 +1,504 @@
+{
+  "track": "empirical",
+  "gain_vector": {
+    "performance": [
+      {
+        "benchmark": "non-standard",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK02",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 28,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK04",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 62,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK05",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 173,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK06",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 64,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK07",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 142,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK09",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 307,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK10",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 225,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK09",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 307,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK08",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 523,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK03",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 204,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK01",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 40,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK01",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 40,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK02",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 28,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK03",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 204,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK04",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 62,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK05",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 173,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK06",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 64,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK07",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 142,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK08",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 523,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK09",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 307,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK10",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "new_makespan": 225,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK01",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 40,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK02",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 29,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK03",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 204,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK04",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 67,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK05",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 176,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK06",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 67,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK07",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 147,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK08",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 523,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK09",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 320,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK10",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Vanilla GA",
+        "new_makespan": 229,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK01",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 40,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK02",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 26,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK03",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 204,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK04",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 60,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK05",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 172,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK06",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 57,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK07",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 139,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK08",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 523,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK09",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 307,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "MK10",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "Best Known Results from Literature [15]",
+        "new_makespan": 197,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "non-standard DFJSP dataset",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "non-standard DFJSP dataset",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA",
+        "new_makespan": 0,
+        "improvement_pct": null
+      },
+      {
+        "benchmark": "non-standard static FJSP dataset",
+        "old_sota_algorithm": null,
+        "old_sota_makespan": null,
+        "new_algorithm": "HPGA",
+        "new_makespan": 0,
+        "improvement_pct": null
+      }
+    ],
+    "novelty": {
+      "novelty_score": 0.85,
+      "novel_mechanisms": [
+        "hybrid genetic algorithm, parallel acceleration",
+        "selection, crossover, mutation, local search, local tabu search, greedy initialization",
+        "evolutionary algorithm",
+        "crossover, mutation, selection",
+        "tabu search",
+        "neighborhood search, tabu list, neighborhood move; neighbourhood generation by moving operations on critical path to alternative machines, tabu list with prohibition duration based on iteration and path length, aspiration criterion",
+        "Evolutionary Algorithm",
+        "crossover (POX), mutation (multipoint variation), selection",
+        "Evolutionary Algorithm + Tabu Search",
+        "greedy initialization (LS/GS), POX crossover, MPV mutation, TS local search",
+        "Evolutionary Algorithm + Tabu Search + Parallel Computing",
+        "Greedy strategy (machine workload), POX crossover, MPV mutation, TS local selection, parallel GA operators, dynamic scheduling mechanism",
+        "Heuristic",
+        "local selection, global selection, dispatching rules",
+        "Evolutionary algorithm + Tabu search + Parallel acceleration",
+        "Crossover (POX, JBX, two-point crossover), mutation (swapping mutation, neighbourhood mutation), tournament and elite selection, tabu list with critical path neighbourhood generation, parallel computation",
+        "Evolutionary algorithm",
+        "Random population initialization, crossover and mutation operators (not specified in original form), simple selection",
+        "evolutionary algorithm",
+        "crossover, mutation, tabu search neighborhood moves",
+        "evolutionary algorithm",
+        "crossover, mutation",
+        "parallel computing",
+        "thread-level parallel, fork-join",
+        "启发式方法",
+        "贪婪策略",
+        "局部搜索",
+        "并行计算",
+        "并行加速"
+      ],
+      "novel_objectives": [
+        "Makespan (Cmax)"
+      ],
+      "novel_problems": [
+        "Dynamic Flexible Job-shop Scheduling Problem (DFJSP)",
+        "Dynamic Flexible Job Shop Scheduling Problem with New Job Insertions",
+        "Flexible Job Shop Scheduling Problem",
+        "FJSP",
+        "Dynamic FJSP with new job insertion",
+        "DFJSP with New Job Insertions"
+      ]
+    },
+    "coverage": {
+      "coverage_score": 1.0,
+      "new_algorithms": [
+        "HPGA",
+        "Genetic Algorithm",
+        "GA with greedy initialization and local TS (baseline from literature)",
+        "HPGA (Improved Genetic Algorithm with Parallel Acceleration)",
+        "Greedy initialization (LS/GS)",
+        "Hybrid Genetic Algorithm with Parallel Acceleration (HPGA)",
+        "Original GA for FJSP",
+        "HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search)",
+        "Vanilla GA",
+        "Fork-Join Parallel",
+        "Best Known Results from Literature [15]",
+        "GA",
+        "Greedy Initialization Strategy",
+        "Local Tabu Search",
+        "Parallel GA Operators"
+      ],
+      "new_problems": [
+        "Dynamic Flexible Job-shop Scheduling Problem (DFJSP)",
+        "Dynamic Flexible Job Shop Scheduling Problem with New Job Insertions",
+        "Flexible Job Shop Scheduling Problem",
+        "FJSP",
+        "Dynamic FJSP with new job insertion",
+        "DFJSP with New Job Insertions"
+      ],
+      "new_combinations": [
+        "(HPGA, non-standard)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK02)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK04)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK05)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK06)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK07)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK09)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK10)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK09)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK08)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK03)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK01)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK01)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK02)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK03)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK04)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK05)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK06)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK07)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK08)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK09)",
+        "(HPGA (Hybrid Parallel Genetic Algorithm and Tabu Search), MK10)",
+        "(Vanilla GA, MK01)",
+        "(Vanilla GA, MK02)",
+        "(Vanilla GA, MK03)",
+        "(Vanilla GA, MK04)",
+        "(Vanilla GA, MK05)",
+        "(Vanilla GA, MK06)",
+        "(Vanilla GA, MK07)",
+        "(Vanilla GA, MK08)",
+        "(Vanilla GA, MK09)",
+        "(Vanilla GA, MK10)",
+        "(Best Known Results from Literature [15], MK01)",
+        "(Best Known Results from Literature [15], MK02)",
+        "(Best Known Results from Literature [15], MK03)",
+        "(Best Known Results from Literature [15], MK04)",
+        "(Best Known Results from Literature [15], MK05)",
+        "(Best Known Results from Literature [15], MK06)",
+        "(Best Known Results from Literature [15], MK07)",
+        "(Best Known Results from Literature [15], MK08)",
+        "(Best Known Results from Literature [15], MK09)",
+        "(Best Known Results from Literature [15], MK10)",
+        "(HPGA, non-standard DFJSP dataset)",
+        "(HPGA, non-standard DFJSP dataset)",
+        "(HPGA, non-standard static FJSP dataset)"
+      ]
+    }
+  },
+  "cross_domain_potential": null,
+  "conflicts": [],
+  "decision": "accept",
+  "decision_reason": "首次记录non-standard的评测数据；首次记录MK02的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录MK09的评测数据；首次记录MK08的评测数据；首次记录MK03的评测数据；首次记录MK01的评测数据；首次记录MK01的评测数据；首次记录MK02的评测数据；首次记录MK03的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK08的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录MK01的评测数据；首次记录MK02的评测数据；首次记录MK03的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK08的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录MK01的评测数据；首次记录MK02的评测数据；首次记录MK03的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK08的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录non-standard DFJSP dataset的评测数据；首次记录non-standard DFJSP dataset的评测数据；首次记录non-standard static FJSP dataset的评测数据",
+  "evolution_log": {
+    "timestamp": "2026-06-17T09:26:21.039856",
+    "source_paper": "output\\2\\2.md",
+    "track": "empirical",
+    "decision": "accept",
+    "reason": "首次记录non-standard的评测数据；首次记录MK02的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录MK09的评测数据；首次记录MK08的评测数据；首次记录MK03的评测数据；首次记录MK01的评测数据；首次记录MK01的评测数据；首次记录MK02的评测数据；首次记录MK03的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK08的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录MK01的评测数据；首次记录MK02的评测数据；首次记录MK03的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK08的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录MK01的评测数据；首次记录MK02的评测数据；首次记录MK03的评测数据；首次记录MK04的评测数据；首次记录MK05的评测数据；首次记录MK06的评测数据；首次记录MK07的评测数据；首次记录MK08的评测数据；首次记录MK09的评测数据；首次记录MK10的评测数据；首次记录non-standard DFJSP dataset的评测数据；首次记录non-standard DFJSP dataset的评测数据；首次记录non-standard static FJSP dataset的评测数据",
+    "gain_summary": {
+      "performance_gains": 45,
+      "novelty_score": 0.85,
+      "coverage_score": 1.0
+    },
+    "conflicts": []
+  }
+}

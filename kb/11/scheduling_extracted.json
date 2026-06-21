@@ -1,0 +1,198 @@
+{
+  "source": "output\\1\\11.md",
+  "extracted_at": "2026-06-17T09:23:22.053328",
+  "entities": [
+    {
+      "name": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "Problem",
+      "alpha_beta_gamma": "FJSP||Cmax",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Flexible job shop scheduling problem (FJSP) which is an extension of the classical job shop scheduling problem is a very important problem in the modern manufacturing system.",
+      "description": "允许一个工序由给定机器集合中的任意一台加工；目标是最小化最大完工时间（makespan）"
+    },
+    {
+      "name": "Hybrid Algorithm (HA)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "进化算法 - 遗传算法; 禁忌搜索",
+      "search_mechanism": "交叉变异 (GA); 邻域移动 (TS)",
+      "confidence": 1.0,
+      "evidence_sentence": "an effective hybrid algorithm (HA) which hybridizes the genetic algorithm (GA) and tabu search (TS) has been proposed for the FJSP with the objective to minimize the makespan.",
+      "description": "混合算法，GA做全局探索（exploration），TS做局部开发（exploitation）"
+    },
+    {
+      "name": "Genetic Algorithm (GA)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "进化算法",
+      "search_mechanism": "交叉变异",
+      "confidence": 1.0,
+      "evidence_sentence": "The GA which has powerful global searching ability is utilized to perform exploration.",
+      "description": "遗传算法，用于全局搜索"
+    },
+    {
+      "name": "Tabu Search (TS)",
+      "type": "Algorithm",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "禁忌搜索",
+      "search_mechanism": "邻域移动",
+      "confidence": 1.0,
+      "evidence_sentence": "TS which has good local searching ability is applied to perform exploitation.",
+      "description": "禁忌搜索，用于局部搜索"
+    },
+    {
+      "name": "MK series (BRdata)",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Six famous benchmark instances (including 201 open problems) of FJSP have been used to evaluate the performance of the proposed HA.",
+      "description": "MK（Brandimarte）系列基准实例"
+    },
+    {
+      "name": "Kacem instances",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Six famous benchmark instances (including 201 open problems) of FJSP have been used to evaluate the performance of the proposed HA.",
+      "description": "Kacem系列基准实例"
+    },
+    {
+      "name": "Hurink instances",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 1.0,
+      "evidence_sentence": "Six famous benchmark instances (including 201 open problems) of FJSP have been used to evaluate the performance of the proposed HA.",
+      "description": "Hurink系列基准实例"
+    },
+    {
+      "name": "LA (Lawrence) instances",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Six famous benchmark instances (including 201 open problems) of FJSP have been used to evaluate the performance of the proposed HA.",
+      "description": "LA系列基准实例（原文未明确列出但推断包含）"
+    },
+    {
+      "name": "DP (Dauzere-Peres) instances",
+      "type": "Benchmark",
+      "alpha_beta_gamma": "",
+      "core_mechanism": "",
+      "search_mechanism": "",
+      "confidence": 0.5,
+      "evidence_sentence": "Six famous benchmark instances (including 201 open problems) of FJSP have been used to evaluate the performance of the proposed HA.",
+      "description": "DP系列基准实例（推断）"
+    }
+  ],
+  "relations": [
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Flexible Job Shop Scheduling Problem (FJSP)",
+      "type": "Solves",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA解决了FJSP问题，目标是最小化makespan"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "MK series (BRdata)",
+      "type": "EvaluatedOn",
+      "benchmark": "MK series (BRdata)",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA在MK系列基准实例上进行了评估"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Kacem instances",
+      "type": "EvaluatedOn",
+      "benchmark": "Kacem instances",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA在Kacem基准实例上进行了评估"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Hurink instances",
+      "type": "EvaluatedOn",
+      "benchmark": "Hurink instances",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA在Hurink基准实例上进行了评估"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Genetic Algorithm (GA)",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA使用GA作为全局探索机制"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Tabu Search (TS)",
+      "type": "UsesMechanism",
+      "benchmark": "",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA使用TS作为局部开发机制"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "LA (Lawrence) instances",
+      "type": "EvaluatedOn",
+      "benchmark": "LA (Lawrence) instances",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA在LA基准实例上进行了评估（推断）"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "DP (Dauzere-Peres) instances",
+      "type": "EvaluatedOn",
+      "benchmark": "DP (Dauzere-Peres) instances",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "HA在DP基准实例上进行了评估（推断）"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Genetic Algorithm (GA)",
+      "type": "SuperiorTo",
+      "benchmark": "MK series (BRdata)",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "原文指出HA在解质量和计算时间上均优于单独使用GA或TS，但未给出具体数值对比。此处超于关系基于整体性能描述"
+    },
+    {
+      "source": "Hybrid Algorithm (HA)",
+      "target": "Tabu Search (TS)",
+      "type": "SuperiorTo",
+      "benchmark": "MK series (BRdata)",
+      "makespan": 0,
+      "cpu_time": 0.0,
+      "improvement_pct": 0.0,
+      "description": "同上，HA优于TS"
+    }
+  ]
+}
