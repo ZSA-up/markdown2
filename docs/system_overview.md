@@ -40,7 +40,7 @@ input/1.pdf ──[MinerU API]──> output/1/1.md
 ### Step 1: 论文结构化提取
 
 ```
-output/1/1.md ──[Hyper-Extract + 调度模板]──> kb/1/scheduling_extracted.json
+output/1/1.md ──[Hyper-Extract + 调度模板]──> kb/1/paper_extracted.json
                     │
                     ├── 优先: Hyper-Extract SDK + templates/scheduling_graph.yaml
                     │   └── 输出: entities + relations (标准 JSON)
@@ -83,7 +83,7 @@ output/1/1.md ──[Hyper-Extract + 调度模板]──> kb/1/scheduling_extrac
 ### Step 2: 增益评估（决策中枢）
 
 ```
-kb/1/scheduling_extracted.json ──[增益评估器]──> kb/1/evaluation_result.json
+kb/1/paper_extracted.json ──[增益评估器]──> kb/1/evaluation_result.json
                                         │
                                         ├── 实体对齐 → 确定轨道
                                         ├── 三维增益向量计算
@@ -92,7 +92,7 @@ kb/1/scheduling_extracted.json ──[增益评估器]──> kb/1/evaluation_re
                                         └── 决策: accept / observe / reject
 ```
 
-- **入口**: `python gain_evaluator.py kb/1/scheduling_extracted.json`
+- **入口**: `python gain_evaluator.py kb/1/paper_extracted.json`
 - **核心逻辑**:
 
 #### 2.1 轨道判定
@@ -154,7 +154,7 @@ T: 迁移可行性 — 已有跨领域成功案例数量
 ### Step 3: 图谱存储
 
 ```
-kb/1/scheduling_extracted.json + kb/1/evaluation_result.json
+kb/1/paper_extracted.json + kb/1/evaluation_result.json
     ──[graph_store]──> Neo4j / JSON 文件
 ```
 
@@ -277,8 +277,8 @@ python pdf2md.py input/1.pdf
 
 # 单独运行各模块
 python scheduler_extract.py output/1/1.md -v
-python gain_evaluator.py kb/1/scheduling_extracted.json -v
-python graph_store.py kb/1/scheduling_extracted.json kb/1/evaluation_result.json -b neo4j --neo4j-password 12345678
+python gain_evaluator.py kb/1/paper_extracted.json -v
+python graph_store.py kb/1/paper_extracted.json kb/1/evaluation_result.json -b neo4j --neo4j-password 12345678
 ```
 
 ---

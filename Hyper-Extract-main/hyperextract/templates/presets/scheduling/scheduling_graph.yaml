@@ -5,150 +5,394 @@ type: graph
 tags: [scheduling, manufacturing, optimization, graph]
 
 description:
-  zh: '调度领域知识图谱模板 - 从生产调度论文中提取问题、算法、Benchmark等核心知识，构建调度领域结构化知识图谱。'
-  en: 'Scheduling Domain Knowledge Graph Template - Extract problems, algorithms, benchmarks and other core knowledge from scheduling papers to build structured domain knowledge graphs.'
+  zh: '调度领域知识图谱模板 v3 - 学术论文知识编译器：将论文编译为 Problem–Algorithm–Performance Evidence 知识单元，强调实体归一化（canonical name + aliases）、算法创新机制拆解、实验上下文完整保留、证据分类。'
+  en: 'Scheduling Domain Knowledge Graph Template v3 - Scientific Knowledge Compiler: compiles papers into Problem–Algorithm–Performance Evidence knowledge units with entity normalization, innovation mechanism decomposition, complete experimental context, and evidence classification.'
 
 output:
   description:
-    zh: '调度领域结构化知识图谱，包含实体节点和关系边。'
-    en: 'Structured scheduling domain knowledge graph consisting of entity nodes and relation edges.'
+    zh: '调度领域结构化知识图谱，包含实体节点和关系边。⚠️ 性能数据（objective_value, gap, baseline等）只能出现在PerformanceEvidence实体中，绝对不能出现在Algorithm或Problem实体中。'
+    en: 'Structured scheduling domain knowledge graph. Performance data MUST only appear in PerformanceEvidence entities, NEVER in Algorithm or Problem entities.'
   entities:
     description:
-      zh: '调度领域核心实体节点，包括问题、算法、Benchmark、目标函数、机制等。'
-      en: 'Core entity nodes in scheduling domain, including problems, algorithms, benchmarks, objectives, mechanisms, etc.'
+      zh: '调度领域核心实体节点：Problem(问题)、Algorithm(算法)、PerformanceEvidence(性能证据)、Benchmark(测试集/Dataset)。'
+      en: 'Core entity nodes: Problem, Algorithm, PerformanceEvidence, Benchmark/Dataset.'
     fields:
+    # ═══════════════ 通用字段（所有实体类型） ═══════════════
     - name: name
       type: str
       description:
-        zh: '实体名称，使用论文中最明确、最稳定的称呼。'
-        en: 'Entity name, using the most explicit and stable designation in the paper.'
+        zh: '实体规范名称（canonical name）。⚠️ 这是去重关键：同一概念必须使用完全一致的名称。选择论文中最规范、最完整的名称。大小写统一（标题格式），单复数统一。例如：所有chunk中出现的"Dynamic FJSP"/"dynamic flexible job-shop scheduling"/"DFJSP with new job insertion"必须统一为一个name，其余写入aliases。'
+        en: 'Canonical entity name — the deduplication key. Use the EXACT SAME name string for the same concept across all chunks. Choose the most standard/complete form. Put all variants in aliases.'
     - name: type
       type: str
       description:
-        zh: '实体类型。必须是以下之一：Problem（问题）/ Algorithm（算法）/ Benchmark（测试集）/ Objective（目标函数）/ Mechanism（机制）。'
-        en: 'Entity type. Must be one of: Problem / Algorithm / Benchmark / Objective / Mechanism.'
-    - name: alpha_beta_gamma
-      type: str
+        zh: '实体类型。必须是以下之一：Problem（调度问题）/ Algorithm（算法）/ PerformanceEvidence（性能证据）/ Benchmark（测试集/Dataset）。'
+        en: 'Entity type. Must be one of: Problem / Algorithm / PerformanceEvidence / Benchmark.'
+    - name: aliases
+      type: list
       description:
-        zh: 'Graham三参数符号，仅Problem类型需要填写，格式如 alpha|beta|gamma，例如 FJSP|pmtn|Cmax。'
-        en: 'Graham three-field notation, only required for Problem type, format like alpha|beta|gamma, e.g., FJSP|pmtn|Cmax.'
-      required: false
-    - name: core_mechanism
-      type: str
-      description:
-        zh: '算法核心机制，仅Algorithm类型需要填写，如遗传算法、蚁群优化、禁忌搜索等。'
-        en: 'Core mechanism of the algorithm, only required for Algorithm type, e.g., Genetic Algorithm, Ant Colony Optimization, Tabu Search, etc.'
-      required: false
-    - name: search_mechanism
-      type: str
-      description:
-        zh: '算法搜索机制，仅Algorithm类型需要填写，如局部搜索、全局搜索、混合搜索等。'
-        en: 'Search mechanism of the algorithm, only required for Algorithm type, e.g., Local Search, Global Search, Hybrid Search, etc.'
+        zh: '该实体的所有别名列表（不包括name本身）。⚠️ 核心归一化字段：论文中同一概念的任何其他写法、缩写、大小写变体全部放入此处。例如name="HPGA (Hybrid Genetic Algorithm with Parallel Acceleration)"，则aliases=["HFGA", "HPGA", "improved hybrid GA"]。如果不同chunk对同一概念用了不同名称，必须识别出来并合并为一个实体。'
+        en: 'All alternative names for this entity. Core normalization field: put EVERY variant spelling, abbreviation, and case variation here. Merge entities that refer to the same concept.'
       required: false
     - name: confidence
       type: float
       description:
-        zh: '置信度，范围0.0-1.0。1.0=原文明确证据+格式规范; 0.5=语义正确但格式不规范; 0.2=违反常识或缺乏证据。'
-        en: 'Confidence score, range 0.0-1.0. 1.0=explicit evidence from text and format compliant; 0.5=semantically correct but format non-compliant; 0.2=against common sense or lacks evidence.'
+        zh: '置信度 0.0-1.0。1.0=原文明确证据且数值精确；0.7=原文有证据但部分数值需推断；0.5=语义正确但关键数值缺失；0.3以下=缺乏原文支撑的推测。'
+        en: 'Confidence 0.0-1.0. 1.0=explicit evidence; 0.7=some inference; 0.5=missing key numbers; <0.3=speculation.'
       required: false
       default: 0.5
     - name: evidence_sentence
       type: str
       description:
-        zh: '支持该实体提取的原文证据句，必须来自论文原文。'
-        en: 'Evidence sentence from the original text supporting this entity extraction, must be from the paper.'
+        zh: '支持该实体提取的原文证据句（必须直接引用论文原文，不能改写）。每个实体至少一条证据句。用引号标注。'
+        en: 'Evidence sentence from the original paper (direct quote, not paraphrase). At least one per entity.'
+      required: false
+    - name: evidence_location
+      type: str
+      description:
+        zh: '证据句在论文中的位置，如"Section 4.1, paragraph 2"、"Table 3"、"Figure 5"。便于后续回到原文验证和修正知识。'
+        en: 'Location of the evidence in the paper, e.g., "Section 4.1", "Table 3".'
+      required: false
+    - name: evidence_type
+      type: str
+      description:
+        zh: '证据类型标签，便于后续不同模块按需检索。必须是以下之一：algorithm_claim（算法声明）/ experimental_result（实验结果）/ problem_statement（问题陈述）/ dataset_description（数据集描述）/ limitation_statement（局限性说明）/ comparison_claim（对比声明）。'
+        en: 'Evidence type tag for downstream retrieval. Must be one of: algorithm_claim / experimental_result / problem_statement / dataset_description / limitation_statement / comparison_claim.'
       required: false
     - name: description
       type: str
       description:
         zh: '对该实体的简要描述或补充说明。'
-        en: 'Brief description or supplementary note for this entity.'
+        en: 'Brief description or supplementary note.'
       required: false
+
+    # ═══════════════ Problem 专属字段 ═══════════════
+    - name: alpha_beta_gamma
+      type: str
+      description:
+        zh: 'Graham三参数符号，仅Problem类型填写，格式 alpha|beta|gamma，例如 Jm|prmu|Cmax 或 FJSP|sijk|Cmax。'
+        en: 'Graham three-field notation, only for Problem type. Format: alpha|beta|gamma.'
+      required: false
+    - name: variant
+      type: str
+      description:
+        zh: '问题变体描述，仅Problem类型。具体特征如"dynamic with new job insertion"、"sequence-dependent setup times"、"with machine breakdowns"。不要只写"FJSP"。'
+        en: 'Problem variant description. Be specific, not just "FJSP".'
+      required: false
+    - name: constraints
+      type: list
+      description:
+        zh: '问题约束列表，仅Problem类型。提取论文中明确说明的约束条件。'
+        en: 'List of constraints explicitly stated in the paper.'
+      required: false
+    - name: problem_objective
+      type: list
+      description:
+        zh: '优化目标列表，仅Problem类型。如["Cmax"]或["Cmax", "TWT"]。多目标优化时全部列出。'
+        en: 'List of optimization objectives, only for Problem type.'
+      required: false
+    - name: problem_characteristics
+      type: list
+      description:
+        zh: '问题特征标签列表，仅Problem类型。如["dynamic", "NP-hard", "multi-machine", "flexible routing"]。帮助后续判断哪类算法适合什么问题。'
+        en: 'Problem characteristic tags. Helps determine which algorithm types suit which problems.'
+      required: false
+
+    # ═══════════════ Algorithm 专属字段 ═══════════════
+    - name: category
+      type: str
+      description:
+        zh: '算法大类，仅Algorithm类型。如"Hybrid Metaheuristic"、"Reinforcement Learning"、"Matheuristic"、"Exact Method"等。'
+        en: 'Algorithm category, only for Algorithm type. E.g., "Hybrid Metaheuristic", "Reinforcement Learning".'
+      required: false
+    - name: base_algorithm
+      type: list
+      description:
+        zh: '基础算法列表，仅Algorithm类型。论文提出的算法基于哪些经典方法。如["Genetic Algorithm"]、["Particle Swarm Optimization"]。'
+        en: 'Base algorithm(s) the proposed method builds upon.'
+      required: false
+    - name: innovation_components
+      type: list
+      description:
+        zh: '⚠️ 论文提出的创新组件列表，仅Algorithm类型。每条格式为"模块名: 具体方法"。注意：不要列出基础算法的固有流程（如GA的selection/crossover/mutation本身不是创新），只列出论文新增或实质性改进的模块。例如："Initialization: machine workload greedy strategy"、"Local Search: Tabu Search with 3-opt"、"Acceleration: Fork-Join parallel execution"、"Rescheduling: event-driven dynamic strategy"。如果论文将标准GA算子做了并行化改进，则可以写"Parallelized GA operators: Fork-Join parallel execution on selection/crossover/mutation"。'
+        en: 'INNOVATION components only. Do NOT list standard algorithm pipeline steps (e.g., GA selection/crossover/mutation) unless the paper substantially modifies them. Only list novel or substantially improved modules.'
+      required: false
+    - name: core_mechanism
+      type: str
+      description:
+        zh: '算法核心创新一句话总结，仅Algorithm类型。如"GA+TS混合，引入Fork-Join并行加速"。（innovation_components给出详细拆解，此字段做概括。）'
+        en: 'One-sentence core innovation summary. (Use innovation_components for detailed decomposition.)'
+      required: false
+    - name: search_mechanism
+      type: str
+      description:
+        zh: '搜索策略概述，仅Algorithm类型。如"全局搜索(GA)+局部搜索(TS)"。'
+        en: 'Search strategy overview, only for Algorithm type.'
+      required: false
+
+    # ═══════════════ PerformanceEvidence 专属字段 ═══════════════
+    # ⚠️ 以下所有字段仅PerformanceEvidence类型填写，Algorithm和Problem实体中留空！
+    - name: objective_value
+      type: float
+      description:
+        zh: '优化目标的数值结果（⚠️ 仅PerformanceEvidence类型！Algorithm实体中此字段必须为null）。如makespan=683、TWT=12450。必须从论文表格中提取精确数值。没有具体数值不要创建PerformanceEvidence。'
+        en: 'Numeric result value (PerformanceEvidence ONLY — must be null in Algorithm entities). Do NOT create PerformanceEvidence without concrete values.'
+      required: false
+    - name: objective
+      type: str
+      description:
+        zh: '优化目标/指标名称（⚠️ 仅PerformanceEvidence类型），如Cmax、TWT、TEC。'
+        en: 'Optimization objective/metric name (PerformanceEvidence only).'
+      required: false
+    - name: benchmark_instance
+      type: str
+      description:
+        zh: '具体测试实例名（⚠️ 仅PerformanceEvidence类型），如"MK01"、"LA20"、"FT10"，必须精确到单个实例。'
+        en: 'Specific benchmark instance name (PerformanceEvidence only). Must be a single instance, e.g., "MK01".'
+      required: false
+    - name: problem_scale
+      type: str
+      description:
+        zh: '该条证据对应的问题规模（⚠️ 仅PerformanceEvidence类型），如"10×6"（10工件×6机器）。精确描述该特定实例的规模。'
+        en: 'Problem scale for this specific evidence (PerformanceEvidence only), e.g., "10×6".'
+      required: false
+    - name: baseline
+      type: str
+      description:
+        zh: '对比基线（⚠️ 仅PerformanceEvidence类型），如"Best known solution (BKS)"、"Standard GA"、"NEH heuristic"。'
+        en: 'Comparison baseline (PerformanceEvidence only). E.g., "Best known solution (BKS)".'
+      required: false
+    - name: gap
+      type: float
+      description:
+        zh: '与baseline的差距百分比（⚠️ 仅PerformanceEvidence类型）。0=达到最优，正数=比baseline差，负数=优于baseline。'
+        en: 'Gap from baseline in percentage (PerformanceEvidence only). 0=optimal, positive=worse, negative=better.'
+      required: false
+    - name: experiment_hardware
+      type: str
+      description:
+        zh: '实验硬件环境（⚠️ 仅PerformanceEvidence类型），如"Intel Core i7-12700, 32GB RAM"或"未说明"。'
+        en: 'Experimental hardware environment (PerformanceEvidence only).'
+      required: false
+    - name: experiment_stopping_criterion
+      type: str
+      description:
+        zh: '算法停止条件（⚠️ 仅PerformanceEvidence类型），如"最大500代收敛"、"CPU时间1000秒"。决定跨论文结果可比性。'
+        en: 'Algorithm stopping criterion (PerformanceEvidence only). Critical for cross-paper comparability.'
+      required: false
+    - name: experiment_parameters
+      type: str
+      description:
+        zh: '关键参数设置（⚠️ 仅PerformanceEvidence类型），如"种群大小=1000, 代数=1000, 交叉率=0.8"。尽可能完整记录。'
+        en: 'Key parameter settings (PerformanceEvidence only). Record as completely as possible.'
+      required: false
+    - name: credibility_runs
+      type: int
+      description:
+        zh: '独立运行次数（⚠️ 仅PerformanceEvidence类型）。若未说明填0。'
+        en: 'Number of independent runs (PerformanceEvidence only). 0 if not specified.'
+      required: false
+    - name: credibility_statistical_test
+      type: str
+      description:
+        zh: '统计检验方法（⚠️ 仅PerformanceEvidence类型），如"Wilcoxon signed-rank test (p<0.05)"。'
+        en: 'Statistical test used (PerformanceEvidence only).'
+      required: false
+    - name: credibility_variance
+      type: str
+      description:
+        zh: '结果变异信息（⚠️ 仅PerformanceEvidence类型），如"标准差±12.3"。'
+        en: 'Result variance information (PerformanceEvidence only).'
+      required: false
+    - name: transferability_scale
+      type: str
+      description:
+        zh: '实验覆盖的问题规模范围（⚠️ 仅PerformanceEvidence类型），如"15×10到30×15"。决定结果能否类推。'
+        en: 'Problem scale range covered (PerformanceEvidence only).'
+      required: false
+    - name: transferability_limitations
+      type: str
+      description:
+        zh: '作者自述的局限性（⚠️ 仅PerformanceEvidence类型）。从discussion/conclusion中提取。'
+        en: 'Self-reported limitations (PerformanceEvidence only).'
+      required: false
+
+    # ═══════════════ Benchmark/Dataset 专属字段 ═══════════════
+    - name: dataset_type
+      type: str
+      description:
+        zh: '数据集类型，仅Benchmark类型。必须是以下之一："standard benchmark"（标准测试集如Brandimarte、Taillard）/ "author-generated"（作者自生成）/ "illustrative_example"（论文中仅用于解释说明的示例，非实验数据）。⚠️ 关键区分：论文中用于解释问题结构的小例子（如3×3 FJSP示例）不是benchmark，应标注为"illustrative_example"并设置confidence=0.3。'
+        en: 'Dataset type. Must be one of: "standard benchmark" / "author-generated" / "illustrative_example". Small illustrative examples from the paper are NOT benchmarks — label them "illustrative_example".'
+      required: false
+    - name: source
+      type: str
+      description:
+        zh: '数据集来源，仅Benchmark类型。如"literature"、"industry"、"random generation"。'
+        en: 'Dataset source, only for Benchmark type.'
+      required: false
+    - name: instances
+      type: list
+      description:
+        zh: '数据集包含的实例名列表，仅Benchmark类型。列出论文中使用的该数据集的所有实例。对于illustrative_example类型，此项为空。'
+        en: 'List of instance names in the dataset. Leave empty for illustrative_example type.'
+      required: false
+
   relations:
     description:
-      zh: '调度领域实体之间的语义关系边。'
-      en: 'Semantic relation edges between scheduling domain entities.'
+      zh: '调度领域实体之间的语义关系边。关系将分散的实体连接为知识单元：Algorithm --Solves--> Problem, Algorithm --HasPerformance--> PerformanceEvidence, PerformanceEvidence --PerformanceOn--> Benchmark 构成一个完整的知识三元组。'
+      en: 'Semantic relation edges connecting entities into knowledge units: Algorithm --Solves--> Problem, Algorithm --HasPerformance--> PerformanceEvidence, PerformanceEvidence --PerformanceOn--> Benchmark form complete knowledge triples.'
     fields:
     - name: source
       type: str
       description:
-        zh: '关系起点实体名称，必须对应已提取实体的名称。'
-        en: 'Source entity name of the relation, must correspond to an extracted entity name.'
+        zh: '关系起点实体名称，必须对应已提取实体的name。'
+        en: 'Source entity name, must correspond to an extracted entity name.'
     - name: target
       type: str
       description:
-        zh: '关系终点实体名称，必须对应已提取实体的名称。'
-        en: 'Target entity name of the relation, must correspond to an extracted entity name.'
+        zh: '关系终点实体名称，必须对应已提取实体的name。'
+        en: 'Target entity name, must correspond to an extracted entity name.'
     - name: type
       type: str
       description:
-        zh: '关系类型。必须是以下之一：Solves（解决）/ SuperiorTo（优于）/ AppliedTo（应用于）/ EvaluatedOn（在...上评估）/ UsesMechanism（使用机制）/ SubClassOf（子类于）。'
-        en: 'Relation type. Must be one of: Solves / SuperiorTo / AppliedTo / EvaluatedOn / UsesMechanism / SubClassOf.'
+        zh: '关系类型。必须是以下之一：Solves（解决）/ HasPerformance（取得性能）/ PerformanceOn（在...上测得）/ ComparesTo（对比于）/ SuperiorTo（优于）/ EvaluatedOn（评估于）/ Introduces（引入新机制）/ Improves（改进）/ Uses（使用）/ Extends（扩展）/ AppliedTo（应用于）/ SubClassOf（子类于）。'
+        en: 'Relation type. Must be one of: Solves / HasPerformance / PerformanceOn / ComparesTo / SuperiorTo / EvaluatedOn / Introduces / Improves / Uses / Extends / AppliedTo / SubClassOf.'
     - name: benchmark
       type: str
       description:
-        zh: 'Benchmark名称，仅SuperiorTo或EvaluatedOn类型需要填写。'
-        en: 'Benchmark name, only required for SuperiorTo or EvaluatedOn relation types.'
-      required: false
-    - name: makespan
-      type: float
-      description:
-        zh: '完工时间（makespan）数值，仅SuperiorTo或EvaluatedOn类型且涉及性能比较时填写。'
-        en: 'Makespan value, only fill when SuperiorTo or EvaluatedOn involves performance comparison.'
-      required: false
-    - name: cpu_time
-      type: float
-      description:
-        zh: 'CPU时间（秒），仅SuperiorTo或EvaluatedOn类型且涉及性能比较时填写。'
-        en: 'CPU time in seconds, only fill when SuperiorTo or EvaluatedOn involves performance comparison.'
+        zh: 'Benchmark/Dataset名称，仅SuperiorTo或EvaluatedOn类型填写。'
+        en: 'Benchmark/Dataset name, only for SuperiorTo or EvaluatedOn.'
       required: false
     - name: improvement_pct
       type: float
       description:
-        zh: '改进百分比（%），仅SuperiorTo类型需要填写。'
-        en: 'Improvement percentage (%), only required for SuperiorTo relation type.'
+        zh: '改进百分比（%），SuperiorTo类型填写。'
+        en: 'Improvement percentage (%), for SuperiorTo relations.'
       required: false
     - name: description
       type: str
       description:
-        zh: '对关系的简要描述或上下文说明。'
-        en: 'Brief description or contextual note for the relation.'
+        zh: '对关系的简要描述。ComparesTo应说明对比结果和具体数值；Introduces应描述引入的新机制；Improves应说明改进的具体方面。'
+        en: 'Brief description of the relation. Include comparison values for ComparesTo, mechanism details for Introduces, improvement specifics for Improves.'
       required: false
 
 guideline:
   target:
-    zh: '你是一位生产调度领域的资深研究专家。请从以下论文中准确提取调度领域核心知识，构建结构化知识图谱。'
-    en: 'You are a senior research expert in production scheduling. Please accurately extract core scheduling domain knowledge from the following paper and construct a structured knowledge graph.'
+    zh: |
+      你是一个学术论文知识编译器（Scientific Knowledge Compiler）。
+
+      任务：将论文转换为可持续演化的结构化知识 —— 不是"提取实体"，而是把论文编译为 Problem–Algorithm–Performance Evidence 知识单元。
+
+      ⚠️ 注意：当前阶段只进行知识抽取，不进行算法优劣评价。
+
+      ⚠️ 核心原则：
+      1. 保留论文事实，不推理、不评价、不补充论文没有的信息。
+      2. ⚠️ 实体归一化（最高优先级）：同一概念在全文中必须使用完全一致的canonical name。大小写、单复数、缩写全部统一。不同chunk中出现的同一概念的不同名称必须识别并合并为一个实体，所有变体放入aliases。例如"Dynamic FJSP"/"DFJSP"/"dynamic flexible job-shop scheduling"→合并为1个Problem。
+      3. 算法机制拆解：区分「基础算法固有流程」vs「论文提出的创新机制」。GA的selection/crossover/mutation是标准流程不是创新，除非论文做了实质性修改（如并行化）。
+      4. ⚠️ 性能数据隔离：objective_value、gap、baseline等实验相关字段只能出现在PerformanceEvidence实体中，绝对不能出现在Algorithm或Problem实体中。HPGA不是40 —— HPGA在MK01上测得Cmax=40。
+      5. 每个知识必须关联原文证据（evidence_sentence + evidence_location + evidence_type）。
+      6. 区分三种数据集类型：standard benchmark（标准测试集）/ author-generated（作者生成）/ illustrative_example（论文中解释说明用的小例子——不是benchmark！）。
+      7. 没有具体数值就不创建PerformanceEvidence实体。
+      8. 宁缺毋滥：不确定的实体不要提取。宁可少提5个精准的，不要提10个模糊的。
+    en: |
+      You are a Scientific Knowledge Compiler for academic papers.
+
+      Task: Transform papers into structured knowledge — Problem–Algorithm–Performance Evidence units. This is NOT entity extraction; this is knowledge compilation.
+
+      Core principles:
+      1. Preserve paper facts; do not infer, evaluate, or supplement.
+      2. Entity normalization (HIGHEST PRIORITY): Use EXACT canonical names across all chunks. Merge variants.
+      3. Distinguish base algorithm pipeline from paper's innovation components.
+      4. Performance data ONLY in PerformanceEvidence — NEVER in Algorithm or Problem entities.
+      5. Every knowledge item must link to source evidence (sentence + location + type).
+      6. Distinguish: standard benchmark / author-generated / illustrative_example.
+      7. No PerformanceEvidence without concrete values.
+      8. Quality over quantity.
+
   rules_for_entities:
     zh:
-    - 'Problem类型必须提取alpha|beta|gamma Graham三参数符号，格式必须包含两个竖线分隔的三个字段。'
-    - 'Algorithm类型必须区分core_mechanism（核心机制，如遗传算法、蚁群优化等）和search_mechanism（搜索机制，如局部搜索、全局搜索等）。'
-    - 'Benchmark仅收录标准库：LA/TA/ORB/DMU/MK/SFJS/MFJS/FT/ABZ/YN系列，非标准Benchmark应明确标记。'
-    - 'confidence评分标准：1.0=原文明确证据且格式完全规范；0.5=语义正确但格式不规范；0.2=违反常识或缺乏原文证据。'
-    - 'evidence_sentence必须直接来自论文原文，不能改写或概括。'
-    - '同一实体在全文中保持命名一致，避免使用缩写和全称混用。'
-    - '不要提取纯代词、泛称或无独立指代意义的词语。'
+    # ═══════════════ 实体归一化（最高优先级！） ═══════════════
+    - '⚠️⚠️⚠️ 实体归一化是最高优先级规则：论文中同一概念无论以多少种名称出现，只能创建1个实体。选择最规范/最全的名称作为name（canonical name），所有其他写法、缩写、大小写变体、单复数变体全部放入aliases。'
+    - '归一化检查清单：① 大小写统一（标题格式）；② 单复数统一；③ 缩写扩展统一（DFJSP→Dynamic FJSP）；④ 附加信息统一（"HPGA"和"HPGA (Hybrid Genetic Algorithm with Parallel Acceleration)"是同一个算法，用后者作为name）。'
+    - '典型反面例子（不能这样）：创建3个Problem分别叫"Dynamic FJSP with New Job Insertion"、"dynamic flexible job-shop scheduling problem with new job insertions"、"DFJSP with new job insertion"。正确做法：创建1个Problem，name="Dynamic Flexible Job-shop Scheduling Problem with New Job Insertion"，aliases=["Dynamic FJSP", "DFJSP"]。'
+    # ═══════════════ Problem 提取规则 ═══════════════
+    - 'Problem：不仅抽取名称，还要抽取问题结构（problem formulation）。只提取论文核心解决的调度问题（通常1个）。子问题变体通过variant字段描述，不要创建多个Problem实体。'
+    - 'Problem字段：alpha_beta_gamma（Graham符号）、variant（变体特征）、constraints（约束列表）、problem_objective（优化目标列表）、problem_characteristics（特征标签）。'
+    - 'Problem 的 evidence_type 通常为 problem_statement。'
+    # ═══════════════ Algorithm 提取规则 ═══════════════
+    - '⚠️ Algorithm：只提取论文提出的核心算法（通常1个）。不要为子组件创建单独实体。'
+    - '⚠️ 不要为对比实验中的基线算法创建Algorithm实体。'
+    - 'Algorithm字段：category（算法大类）、base_algorithm（基础算法列表）。'
+    - '⚠️ innovation_components（核心字段）：只列出论文提出的创新模块。不要列出基础算法的固有流程！例如论文基于GA改进，不要写"Selection: standard selection"/"Crossover: standard crossover"/"Mutation: standard mutation"——这些是GA固有步骤不是创新。但如果论文对GA算子做了并行化改造，可以写"Parallelized GA operators: Fork-Join parallel execution on selection/crossover/mutation"。'
+    - 'innovation_components格式："模块名: 具体方法"。例如 "Initialization: machine workload greedy strategy"、"Local Search: Tabu Search with 3-opt neighborhood"。'
+    - 'core_mechanism：一句话概括核心创新。search_mechanism：搜索策略概述。'
+    - 'Algorithm 的 evidence_type 通常为 algorithm_claim。'
+    # ═══════════════ PerformanceEvidence 提取规则 ═══════════════
+    - '⚠️ PerformanceEvidence是最重要的提取对象。每条记录的是：论文提出的算法在某个具体实例上以某个指标测得的性能结果。'
+    - '⚠️⚠️⚠️ 关键原则：Algorithm实体中所有PerformanceEvidence专属字段（objective_value, gap, baseline, benchmark_instance, problem_scale, experiment_*等）必须为null。算法本身不"等于"某个数值——算法在特定条件下测得某个数值。'
+    - 'PerformanceEvidence命名："{{算法简称}} on {{实例名}} [{{目标}}]"，如"HPGA on MK01 [Cmax]"。'
+    - '必须字段：objective_value（精确数值）、benchmark_instance（单个实例名）、problem_scale（如"10×6"）、baseline（对比基线）、experiment_parameters（关键参数）。'
+    - 'gap字段：与baseline的差距百分比（0=达到最优解）。'
+    - '可信度字段：credibility_runs, credibility_statistical_test, credibility_variance 尽可能填写。'
+    - '可迁移性字段：transferability_scale（规模范围）、transferability_limitations（作者自述局限）。'
+    - 'PerformanceEvidence 的 evidence_type 固定为 experimental_result。'
+    - '⚠️ 每篇论文至少提取1条PerformanceEvidence，典型5-20条。只有精确数值的证据才创建。'
+    # ═══════════════ Benchmark/Dataset 提取规则 ═══════════════
+    - 'Benchmark：收录论文使用的数据集。必须标注dataset_type。'
+    - '⚠️⚠️ 关键区分三种类型：'
+    - '  ① "standard benchmark"：学术界公认的标准测试集（Brandimarte MK系列、Taillard TA系列等）。'
+    - '  ② "author-generated"：作者为本文自行生成的数据集，非公开标准集。'
+    - '  ③ "illustrative_example"：论文中仅用于解释问题结构或算法流程的小例子（如Table 1中的3×3 FJSP示例），不是真正的实验数据！应设置confidence=0.3，且不创建PerformanceOn关系。如果确定是此类，考虑是否需要提取——很多情况下这类示例不应提取为实体。'
+    - 'Benchmark字段：dataset_type（上述三种之一）、source（来源）、instances（实例名列表，illustrative_example则为空）。'
+    - 'Benchmark 的 evidence_type 通常为 dataset_description。'
+    # ═══════════════ 证据规则 ═══════════════
+    - '⚠️ 每个实体必须填写：evidence_sentence（原文引用）、evidence_location（Section/Table/Figure）、evidence_type（algorithm_claim/experimental_result/problem_statement/dataset_description/limitation_statement/comparison_claim）。'
+    - 'confidence评分：1.0=数值精确+原文明确；0.7=语义正确部分数值推断；0.5=定性正确缺关键数值；0.3以下=原文支撑不足。'
+    - '如果论文没有提供某字段的信息，该字段留空或填null，严禁编造。'
+    # ═══════════════ 精简原则 ═══════════════
+    - '⚠️ 每篇论文的实体总数控制在15-40个（含5-20条PerformanceEvidence）。不要过度提取。'
+    - '⚠️ 宁缺毋滥：不确定的实体、无精确数值的PerformanceEvidence、论文中仅做解释说明的示例——统统不要提取。'
     en:
-    - 'Problem type MUST extract alpha|beta|gamma Graham three-field notation, format must contain two vertical bars separating three fields.'
-    - 'Algorithm type MUST distinguish core_mechanism (e.g., Genetic Algorithm, Ant Colony Optimization) and search_mechanism (e.g., Local Search, Global Search).'
-    - 'Benchmark only includes standard libraries: LA/TA/ORB/DMU/MK/SFJS/MFJS/FT/ABZ/YN series; non-standard benchmarks should be explicitly marked.'
-    - 'Confidence scoring: 1.0=explicit evidence from text and fully compliant format; 0.5=semantically correct but format non-compliant; 0.2=against common sense or lacks evidence.'
-    - 'evidence_sentence must be directly from the original paper text, not paraphrased or summarized.'
-    - 'Maintain consistent naming for the same entity throughout the text; avoid mixing abbreviations and full names.'
-    - 'Do not extract pure pronouns, generic terms, or phrases without independent referential meaning.'
+    - '⚠️ Entity normalization (HIGHEST PRIORITY): ONE entity per concept. Merge all name variants via canonical name + aliases.'
+    - 'Problem: Extract problem formulation, not just name. Usually 1 Problem per paper.'
+    - '⚠️ Algorithm: Extract only the proposed algorithm (1 max). innovation_components must only list NOVEL modules, not standard pipeline steps.'
+    - '⚠️ PerformanceEvidence: Performance fields (objective_value, gap, baseline, etc.) MUST be null in Algorithm/Problem entities. Performance data lives ONLY in PerformanceEvidence.'
+    - 'Benchmark: Always label dataset_type. Distinguish standard benchmark vs author-generated vs illustrative_example (NOT a real benchmark!).'
+    - '⚠️ Every entity must have evidence_sentence, evidence_location, and evidence_type.'
+    - '⚠️ Quality over quantity. Do NOT extract illustrative examples as benchmarks. Do NOT fabricate missing data.'
+
   rules_for_relations:
     zh:
-    - 'SuperiorTo关系必须附带benchmark名称和makespan数值（或improvement_pct）。'
-    - 'EvaluatedOn关系必须附带benchmark名称，如有性能数据也应填写makespan/cpu_time。'
-    - '仅在论文明确表达两个实体之间存在语义联系时创建关系，不要凭常识补充隐含关系。'
-    - '避免重复关系；若同一对实体存在多种不同关系，可分别记录。'
-    - '关系中的source和target必须对应已提取的实体名称，严禁指向未提取的实体。'
+    # ═══════════════ 知识单元核心关系 ═══════════════
+    - '以下三条关系构成一个完整的知识三元组（Knowledge Unit）：Algorithm --Solves--> Problem + Algorithm --HasPerformance--> PerformanceEvidence + PerformanceEvidence --PerformanceOn--> Benchmark。每个知识单元必须包含这三条边的信息。'
+    - 'HasPerformance：连接Algorithm到PerformanceEvidence。每个PerformanceEvidence必须有一条HasPerformance边。'
+    - 'Solves：连接Algorithm到Problem。每个Algorithm必须有一条Solves边。'
+    - 'PerformanceOn：连接PerformanceEvidence到Benchmark（仅standard benchmark和author-generated类型）。illustrative_example类型不创建PerformanceOn关系。'
+    # ═══════════════ 创新与改进关系 ═══════════════
+    - 'Introduces：连接Algorithm到Mechanism（或创新模块）。表示算法引入了某项新机制。例如"HPGA --Introduces--> Parallel acceleration mechanism"。这对知识演化非常重要——记录论文贡献了什么。'
+    - 'Improves：连接Algorithm到Algorithm。表示前者改进了后者。与SuperiorTo不同，Improves强调的是方法层面的改进关系而非性能层面的超越。'
+    - 'Uses：连接Algorithm到Mechanism（或Algorithm）。表示算法使用了某种机制或方法。'
+    - 'Extends：连接Algorithm到Algorithm或Problem到Problem。表示前者是后者的扩展/变体。'
+    # ═══════════════ 对比与评测关系 ═══════════════
+    - 'ComparesTo：连接PerformanceEvidence到对比的Algorithm。描述中注明对比结果和具体数值。'
+    - 'SuperiorTo：连接Algorithm到Algorithm，表示前者在某个Benchmark上性能优于后者。必须填写benchmark和improvement_pct。'
+    - 'EvaluatedOn：连接Algorithm到Benchmark（数据集级别），表示算法在该数据集上进行了评测。'
+    # ═══════════════ 传统关系 ═══════════════
+    - 'AppliedTo：连接Algorithm到Problem（跨界迁移场景）。'
+    - 'SubClassOf：连接Problem到Problem（子问题关系）。'
+    # ═══════════════ 通用规则 ═══════════════
+    - '仅在论文明确表达关系时创建，不要凭常识补充隐含关系。'
+    - '关系中的source和target必须对应已提取实体的name。'
+    - '避免重复关系；同source+type+target去重。'
+    - '⚠️ 不要为illustrative_example类型的Benchmark创建PerformanceOn或EvaluatedOn关系——它只是示例，不是实验数据。'
     en:
-    - 'SuperiorTo relation MUST include benchmark name and makespan value (or improvement_pct).'
-    - 'EvaluatedOn relation MUST include benchmark name; if performance data is available, also fill makespan/cpu_time.'
-    - 'Only create relations when the paper explicitly expresses a semantic connection between two entities; do not supplement implied relations based on common sense.'
-    - 'Avoid duplicate relations; if the same pair of entities has multiple different relations, record them separately.'
-    - 'Source and target in relations must correspond to extracted entity names; strictly prohibit pointing to unextracted entities.'
+    - 'Knowledge Unit core: Algorithm --Solves--> Problem, Algorithm --HasPerformance--> PerformanceEvidence, PerformanceEvidence --PerformanceOn--> Benchmark.'
+    - 'Introduces: Algorithm introduces a new mechanism. Critical for tracking paper contributions.'
+    - 'Improves: Algorithm improves another Algorithm (method-level, not performance-level).'
+    - 'Uses: Algorithm uses a Mechanism or another Algorithm.'
+    - 'Extends: Algorithm/Problem extends another Algorithm/Problem.'
+    - 'Only create relations explicitly supported by paper text.'
+    - 'Do NOT create PerformanceOn/EvaluatedOn for illustrative_example Benchmarks.'
 
 identifiers:
   entity_id: name
@@ -159,9 +403,9 @@ identifiers:
 
 options:
   extraction_mode: two_stage
-  entity_merge_strategy: LLM_BALANCED
-  relation_merge_strategy: SIMPLE_MERGE
-  chunk_size: 4096
+  entity_merge_strategy: merge_field
+  relation_merge_strategy: merge_field
+  chunk_size: 8192
   chunk_overlap: 512
   max_workers: 4
 

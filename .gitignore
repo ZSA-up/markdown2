@@ -13,6 +13,11 @@ __pycache__/
 input/
 output/
 
+# 知识库运行时数据（自动生成）
+kb/graph.mmd
+kb/graph_store.json
+kb/kb_state.json
+
 # IDE
 .vscode/
 .idea/

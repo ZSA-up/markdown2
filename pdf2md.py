@@ -1,34 +1,23 @@
+#!/usr/bin/env python
 """
-MinerU PDF → Markdown 命令行工具
-=================================
-使用 MinerU v4 API 将 PDF 转换为 Markdown。
+PDF 转换 CLI 入口（薄包装）
+============================
+实际逻辑在 pdf2md/ 包中。此文件提供命令行便捷入口。
 
 用法:
     python pdf2md.py                        # 转换 input/ 下所有 PDF → output/
     python pdf2md.py file.pdf               # 转换单个文件
-    python pdf2md.py file.pdf -o results/   # 指定输出目录
     python pdf2md.py -i papers/ -o results/ # 批量转换
-
-依赖: pip install requests
 """
+from src.utils import fix_windows_encoding
+fix_windows_encoding()
 
+# 删除原有重复的 main 定义，直接委托给已导入的模块
 import sys
-import io
 from pathlib import Path
-
-# 修复 Windows GBK 编码，并强制行缓冲确保流式输出
-if sys.platform == "win32":
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-        sys.stderr.reconfigure(encoding="utf-8", line_buffering=True)
-    except Exception:
-        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", line_buffering=True)
-        sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", line_buffering=True)
-
-# 导入封装好的客户端
 from pdf2md import MinerUClient
 
-
+# 重新实现 main（保持原有 CLI 参数兼容）
 def main():
     import argparse
 

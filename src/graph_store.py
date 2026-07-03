@@ -1,12 +1,14 @@
 """
-模块4：图谱存储 —— 将评估后的论文知识写入 Neo4j
-=================================================
-支持 Neo4j 和 JSON 文件两种存储后端。
-MVP 阶段默认使用 JSON，待 Neo4j 配置就绪后切换。
+模块4：图谱存储 —— 将评估后的论文知识写入 Neo4j / JSON
+=========================================================
+v2 变更：新增 PerformanceEvidence 节点类型和 HasPerformance/PerformanceOn/ComparesTo 关系类型。
 
-节点类型: Algorithm, Problem, Benchmark, Objective, Mechanism, TechReserve
-边类型: SuperiorTo, Solves, EvaluatedOn, AppliedTo, SubClassOf,
-        UsesMechanism, PotentialMigrateTo, InspiredBy
+节点类型: Algorithm, Problem, Benchmark, Objective, Mechanism,
+          TransferAssessment, PerformanceEvidence (v2), TechReserve
+边类型:   Solves, SuperiorTo, EvaluatedOn, AppliedTo, SubClassOf,
+          UsesMechanism, Introduces, AssessesTransfer,
+          PotentialMigrateTo, InspiredBy,
+          HasPerformance (v2), PerformanceOn (v2), ComparesTo (v2)
 """
 
 import json
@@ -15,6 +17,8 @@ import os
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
+
+from .entity_resolver import EntityResolver
 
 logger = logging.getLogger("graph_store")
 
@@ -48,17 +52,28 @@ class GraphStore:
 # JSON 文件存储（MVP 默认）
 # ============================================================
 class JSONGraphStore(GraphStore):
-    """JSON 文件存储，用于 MVP 阶段验证逻辑。"""
+    """JSON 文件存储，用于 MVP 阶段验证逻辑。v2 支持 PerformanceEvidence。"""
 
-    def __init__(self, store_path: str = "kb/graph_store.json"):
+    def __init__(self, store_path: str = "kb/graph_store.json",
+                 enable_fuzzy: bool = True):
         self.store_path = Path(store_path)
         self.data = self._load()
+        self.enable_fuzzy = enable_fuzzy
+        self._resolver: Optional[EntityResolver] = None
+
+    @property
+    def resolver(self) -> EntityResolver:
+        if self._resolver is None:
+            self._resolver = EntityResolver()
+        return self._resolver
 
     def _load(self) -> dict:
         if self.store_path.exists():
             data = json.loads(self.store_path.read_text(encoding="utf-8"))
-            logger.info("JSON图谱加载: %s, nodes=%d, edges=%d",
-                        self.store_path, len(data.get("nodes", [])), len(data.get("edges", [])))
+            pe_count = sum(1 for n in data.get("nodes", []) if n.get("type") == "PerformanceEvidence")
+            logger.info("JSON图谱加载: %s, nodes=%d (含PerformanceEvidence=%d), edges=%d",
+                        self.store_path, len(data.get("nodes", [])), pe_count,
+                        len(data.get("edges", [])))
             return data
         logger.info("JSON图谱初始化(空): %s", self.store_path)
         return {"nodes": [], "edges": [], "metadata": {"created_at": datetime.now().isoformat()}}
@@ -69,19 +84,44 @@ class JSONGraphStore(GraphStore):
         self.store_path.write_text(
             json.dumps(self.data, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        logger.debug("JSON图谱已保存: %s (nodes=%d, edges=%d)",
-                     self.store_path, len(self.data["nodes"]), len(self.data["edges"]))
 
-    def _find_node(self, name: str, type_: str) -> Optional[dict]:
+    def _find_node(self, name: str, type_: str,
+                   fuzzy: bool = True) -> Optional[dict]:
+        """查找节点。先精确匹配，未命中时启用模糊实体解析。"""
+        # 精确匹配
         for n in self.data["nodes"]:
             if n.get("name") == name and n.get("type") == type_:
                 return n
+        # 模糊匹配：别名规范解析 + 名称规范化
+        if fuzzy and self.enable_fuzzy:
+            normalized = self.resolver.normalize(name)
+            for n in self.data["nodes"]:
+                if n.get("type") != type_:
+                    continue
+                # 别名匹配
+                resolved = self.resolver.resolve(n.get("name", ""))
+                if self.resolver.normalize(resolved) == normalized:
+                    return n
+                # 规范化名称匹配
+                if self.resolver.normalize(n.get("name", "")) == normalized:
+                    return n
+            # Token Jaccard 模糊匹配
+            candidates = [n.get("name", "") for n in self.data["nodes"]
+                         if n.get("type") == type_]
+            similar = self.resolver.find_similar(name, candidates, threshold=0.75)
+            if similar:
+                matched_name = similar[0][0]
+                logger.debug("图谱模糊匹配: '%s' → '%s' (score=%.2f)",
+                           name, matched_name, similar[0][1])
+                for n in self.data["nodes"]:
+                    if n.get("name") == matched_name and n.get("type") == type_:
+                        return n
         return None
 
     def _find_edge(self, source: str, target: str, type_: str, benchmark: str = "") -> Optional[dict]:
         for e in self.data["edges"]:
-            if (e.get("source") == source and e.get("target") == target and
-                e.get("type") == type_ and e.get("benchmark", "") == benchmark):
+            if (e.get("source") == source and e.get("target") == target
+                and e.get("type") == type_ and e.get("benchmark", "") == benchmark):
                 return e
         return None
 
@@ -91,12 +131,10 @@ class JSONGraphStore(GraphStore):
             name = e.get("name", "")
             etype = e.get("type", "")
             if not name or not etype:
-                logger.debug("跳过无效实体: name=%s, type=%s", name, etype)
                 continue
 
             existing = self._find_node(name, etype)
             if existing:
-                # 合并属性（新值覆盖旧值）
                 for k, v in e.items():
                     if v is not None and v != "" and k not in ("name", "type"):
                         existing[k] = v
@@ -122,12 +160,10 @@ class JSONGraphStore(GraphStore):
             rtype = r.get("type", "")
             benchmark = r.get("benchmark", "")
             if not source or not target or not rtype:
-                logger.debug("跳过无效关系: source=%s, target=%s, type=%s", source, target, rtype)
                 continue
 
             existing = self._find_edge(source, target, rtype, benchmark)
             if existing:
-                # 合并属性
                 for k, v in r.items():
                     if v is not None and v != "" and k not in ("source", "target", "type"):
                         existing[k] = v
@@ -135,7 +171,6 @@ class JSONGraphStore(GraphStore):
                 existing["source_papers"] = list(set(
                     existing.get("source_papers", []) + [paper_source]
                 ))
-                logger.debug("合并已有边: %s --%s--> %s [benchmark=%s]", source, rtype, target, benchmark)
             else:
                 edge = dict(r)
                 edge["source_papers"] = [paper_source]
@@ -147,38 +182,30 @@ class JSONGraphStore(GraphStore):
 
     def update_sota(self, benchmark: str, algorithm: str, makespan: int, paper_source: str):
         """更新 SOTA 标记。"""
-        logger.info("JSON图谱 update_sota: benchmark=%s, algorithm=%s, makespan=%s",
-                    benchmark, algorithm, makespan)
-
-        # 找到该 Benchmark 上的所有 SuperiorTo 边，移除旧的 SOTA 标记
-        revoked_count = 0
+        # 撤销旧 SOTA
+        revoked = 0
         for e in self.data["edges"]:
-            if (e.get("type") == "SuperiorTo" and
-                e.get("benchmark") == benchmark and
-                e.get("is_sota", False)):
+            if (e.get("type") == "SuperiorTo"
+                and e.get("benchmark") == benchmark
+                and e.get("is_sota", False)):
                 e["is_sota"] = False
                 e["sota_revoked_at"] = datetime.now().isoformat()
-                revoked_count += 1
-        if revoked_count:
-            logger.info("SOTA标记撤销: benchmark=%s, 撤销 %d 条旧标记", benchmark, revoked_count)
+                revoked += 1
+        if revoked:
+            logger.info("SOTA标记撤销: benchmark=%s, 撤销 %d 条", benchmark, revoked)
 
-        # 找到新 SOTA 对应的边并标记
+        # 设置新 SOTA
         edge = self._find_edge(algorithm, "", "SuperiorTo", benchmark)
         if edge:
             edge["is_sota"] = True
             edge["sota_since"] = datetime.now().isoformat()
-            logger.info("SOTA标记设置: %s on %s", algorithm, benchmark)
-        else:
-            logger.warning("SOTA标记未找到对应边: algorithm=%s, benchmark=%s", algorithm, benchmark)
 
-        # 在 Benchmark 节点上记录 SOTA
+        # 更新 Benchmark 节点
         bm_node = self._find_node(benchmark, "Benchmark")
         if bm_node:
             bm_node["sota_algorithm"] = algorithm
             bm_node["sota_makespan"] = makespan
             bm_node["sota_updated_at"] = datetime.now().isoformat()
-        else:
-            logger.warning("SOTA更新: Benchmark节点不存在 '%s'", benchmark)
 
         self._save()
 
@@ -199,22 +226,46 @@ class JSONGraphStore(GraphStore):
         return self.data.get("edges", [])
 
     def export_mermaid(self) -> str:
-        """导出 Mermaid 图谱可视化。"""
+        """导出 Mermaid 图谱可视化。v2 用不同样式区分 PerformanceEvidence 节点。"""
         lines = ["graph TD"]
+        node_id_map = {}
+
         for n in self.data["nodes"]:
             name = n.get("name", "").replace('"', "'")
             ntype = n.get("type", "")
-            label = f"{name}({ntype})"
-            nid = name.replace(" ", "_").replace("-", "_")
-            lines.append(f'    {nid}["{label}"]')
+            nid = name.replace(" ", "_").replace("-", "_").replace("(", "").replace(")", "").replace("[", "").replace("]", "")
+            node_id_map[name] = nid
+
+            if ntype == "PerformanceEvidence":
+                # 用不同形状/颜色标记性能证据节点
+                lines.append(f'    {nid}["{name}<br/>(📊 PerformanceEvidence)"]')
+            elif ntype == "TechReserve":
+                lines.append(f'    {nid}["{name}<br/>(🔬 TechReserve)"]')
+            else:
+                label = f"{name}({ntype})"
+                lines.append(f'    {nid}["{label}"]')
 
         for e in self.data["edges"]:
-            src = e.get("source", "").replace(" ", "_").replace("-", "_")
-            tgt = e.get("target", "").replace(" ", "_").replace("-", "_")
+            src = e.get("source", "")
+            tgt = e.get("target", "")
             rtype = e.get("type", "")
             bm = e.get("benchmark", "")
-            label = f"{rtype}" + (f" [{bm}]" if bm else "")
-            lines.append(f'    {src} -->|"{label}"| {tgt}')
+            src_id = node_id_map.get(src, src.replace(" ", "_"))
+            tgt_id = node_id_map.get(tgt, tgt.replace(" ", "_"))
+
+            # v2 关系类型用不同样式
+            if rtype == "HasPerformance":
+                label = "取得了"
+                lines.append(f'    {src_id} -.->|"{label}"| {tgt_id}')
+            elif rtype == "PerformanceOn":
+                label = f"在{tgt}上测得"
+                lines.append(f'    {src_id} -.->|"{label}"| {tgt_id}')
+            elif rtype == "ComparesTo":
+                label = "对比于"
+                lines.append(f'    {src_id} ==>"|{label}"| {tgt_id}')
+            else:
+                label = f"{rtype}" + (f" [{bm}]" if bm else "")
+                lines.append(f'    {src_id} -->|"{label}"| {tgt_id}')
 
         return "\n".join(lines)
 
@@ -223,83 +274,80 @@ class JSONGraphStore(GraphStore):
 # Neo4j 存储（后续启用）
 # ============================================================
 class Neo4jGraphStore(GraphStore):
-    """Neo4j 图数据库存储。需要 neo4j Python 驱动。"""
+    """Neo4j 图数据库存储。v2 支持 PerformanceEvidence。"""
 
     def __init__(self, uri: str = "bolt://localhost:7687",
                  user: str = "neo4j", password: str = ""):
         try:
             from neo4j import GraphDatabase
-            logger.info("Neo4j 连接: uri=%s, user=%s", uri, user)
             self.driver = GraphDatabase.driver(uri, auth=(user, password))
             self._create_indexes()
             logger.info("Neo4j 连接成功")
         except ImportError:
-            logger.error("neo4j 驱动未安装")
             raise ImportError("请安装 neo4j 驱动: pip install neo4j")
         except Exception as e:
-            logger.error("Neo4j 连接失败: %s", e)
             raise ConnectionError(f"无法连接 Neo4j: {e}")
 
     def _create_indexes(self):
-        """创建必要的索引。"""
         with self.driver.session() as session:
-            # 节点索引
-            for label in ["Algorithm", "Problem", "Benchmark", "Objective", "Mechanism", "TechReserve"]:
+            for label in ["Algorithm", "Problem", "Benchmark", "Objective",
+                          "Mechanism", "TransferAssessment",
+                          "TechReserve", "PerformanceEvidence"]:
                 session.run(f"CREATE INDEX IF NOT EXISTS FOR (n:{label}) ON (n.name)")
-                logger.debug("Neo4j 索引创建: %s.name", label)
-            # 边属性索引
             session.run(
                 "CREATE INDEX IF NOT EXISTS FOR ()-[r:SuperiorTo]-() ON (r.benchmark)"
             )
-            logger.debug("Neo4j 索引创建: SuperiorTo.benchmark")
 
     def close(self):
         if self.driver:
             self.driver.close()
-            logger.info("Neo4j 连接关闭")
+
+    def _flatten_props(self, entity: dict, exclude: set = None) -> dict:
+        """展平嵌套属性为 Neo4j 兼容的基本类型。"""
+        if exclude is None:
+            exclude = {"name", "type", "source", "target"}
+        props = {}
+        for k, v in entity.items():
+            if k in exclude or v is None or v == "":
+                continue
+            if isinstance(v, dict):
+                for sub_k, sub_v in v.items():
+                    if sub_v is not None and sub_v != "":
+                        props[f"{k}_{sub_k}"] = sub_v
+            elif isinstance(v, (str, int, float, bool)):
+                props[k] = v
+            elif isinstance(v, list):
+                props[k] = json.dumps(v, ensure_ascii=False)
+        return props
 
     def save_entities(self, entities: list, paper_source: str):
-        logger.info("Neo4j save_entities: %d 个实体, paper=%s", len(entities), paper_source)
+        logger.info("Neo4j save_entities: %d 个实体", len(entities))
         with self.driver.session() as session:
             for e in entities:
                 name = e.get("name", "")
                 etype = e.get("type", "")
                 if not name or not etype:
-                    logger.debug("跳过无效实体: name=%s, type=%s", name, etype)
                     continue
 
-                # 映射实体类型到 Neo4j 标签
                 label_map = {
                     "Algorithm": "Algorithm",
                     "Problem": "Problem",
                     "Benchmark": "Benchmark",
                     "Objective": "Objective",
                     "Mechanism": "Mechanism",
+                    "TransferAssessment": "TransferAssessment",
                     "TechReserve": "TechReserve",
+                    "PerformanceEvidence": "PerformanceEvidence",
                 }
                 label = label_map.get(etype, "Entity")
 
-                # 构建 SET 子句（展平嵌套字典，Neo4j 只支持基本类型）
-                props = {}
-                for k, v in e.items():
-                    if k in ("name", "type") or v is None or v == "":
-                        continue
-                    if isinstance(v, dict):
-                        # 展平嵌套字典: confidence_detail.anchor_score -> confidence_detail_anchor_score
-                        for sub_k, sub_v in v.items():
-                            if sub_v is not None and sub_v != "":
-                                props[f"{k}_{sub_k}"] = sub_v
-                    elif isinstance(v, (str, int, float, bool)):
-                        props[k] = v
-                    elif isinstance(v, list):
-                        props[k] = json.dumps(v, ensure_ascii=False)
+                props = self._flatten_props(e, exclude={"name", "type"})
                 props["source_paper"] = paper_source
                 props["updated_at"] = datetime.now().isoformat()
 
                 set_clause = ", ".join(f"a.{k} = ${k}" for k in props)
                 params = {"name": name, **props}
 
-                logger.info("Neo4j MERGE节点: :%s {name=%s}, 属性数=%d", label, name, len(props))
                 try:
                     session.run(
                         f"MERGE (a:{label} {{name: $name}}) SET {set_clause}",
@@ -310,36 +358,34 @@ class Neo4jGraphStore(GraphStore):
                     raise
 
     def save_relations(self, relations: list, paper_source: str):
-        logger.info("Neo4j save_relations: %d 条关系, paper=%s", len(relations), paper_source)
+        logger.info("Neo4j save_relations: %d 条关系", len(relations))
+        # 有效的关系类型（v2 新增 HasPerformance, PerformanceOn, ComparesTo）
+        valid_types = {
+            "Solves", "SuperiorTo", "EvaluatedOn", "AppliedTo",
+            "SubClassOf", "UsesMechanism", "Introduces", "AssessesTransfer",
+            "PotentialMigrateTo", "InspiredBy",
+            "HasPerformance", "PerformanceOn", "ComparesTo",
+        }
         with self.driver.session() as session:
             for r in relations:
                 source = r.get("source", "")
                 target = r.get("target", "")
                 rtype = r.get("type", "")
                 if not source or not target or not rtype:
-                    logger.debug("跳过无效关系: source=%s, target=%s, type=%s", source, target, rtype)
                     continue
 
-                # 展平嵌套属性（Neo4j 只支持基本类型）
-                props = {}
-                for k, v in r.items():
-                    if k in ("source", "target", "type") or v is None or v == "":
-                        continue
-                    if isinstance(v, dict):
-                        for sub_k, sub_v in v.items():
-                            if sub_v is not None and sub_v != "":
-                                props[f"{k}_{sub_k}"] = sub_v
-                    elif isinstance(v, (str, int, float, bool)):
-                        props[k] = v
-                    elif isinstance(v, list):
-                        props[k] = json.dumps(v, ensure_ascii=False)
+                # 验证关系类型（防止非法 Cypher 类型）
+                if rtype not in valid_types:
+                    logger.warning("跳过非法关系类型: %s", rtype)
+                    continue
+
+                props = self._flatten_props(r, exclude={"source", "target", "type"})
                 props["source_paper"] = paper_source
                 props["updated_at"] = datetime.now().isoformat()
 
                 set_clause = ", ".join(f"rel.{k} = ${k}" for k in props)
                 params = {"source": source, "target": target, **props}
 
-                logger.info("Neo4j MERGE边: %s -[:%s]-> %s, 属性数=%d", source, rtype, target, len(props))
                 try:
                     session.run(
                         f"""
@@ -350,14 +396,12 @@ class Neo4jGraphStore(GraphStore):
                         params
                     )
                 except Exception as ex:
-                    logger.error("Neo4j MERGE边失败: %s -[:%s]-> %s, 错误=%s", source, rtype, target, ex)
+                    logger.error("Neo4j MERGE边失败: %s -[:%s]-> %s, 错误=%s",
+                               source, rtype, target, ex)
                     raise
 
     def update_sota(self, benchmark: str, algorithm: str, makespan: int, paper_source: str):
-        logger.info("Neo4j update_sota: benchmark=%s, algorithm=%s, makespan=%s",
-                    benchmark, algorithm, makespan)
         with self.driver.session() as session:
-            # 移除旧 SOTA 标记
             result = session.run(
                 """
                 MATCH ()-[r:SuperiorTo {benchmark: $benchmark, is_sota: true}]->()
@@ -370,7 +414,6 @@ class Neo4jGraphStore(GraphStore):
             if revoked and revoked["cnt"] > 0:
                 logger.info("Neo4j SOTA标记撤销: benchmark=%s, 撤销 %d 条", benchmark, revoked["cnt"])
 
-            # 设置新 SOTA
             session.run(
                 """
                 MATCH (a:Algorithm {name: $algorithm})-[r:SuperiorTo {benchmark: $benchmark}]->()
@@ -378,7 +421,6 @@ class Neo4jGraphStore(GraphStore):
                 """,
                 {"algorithm": algorithm, "benchmark": benchmark}
             )
-            logger.info("Neo4j SOTA标记设置: %s on %s", algorithm, benchmark)
 
     def query_sota(self, benchmark: str) -> Optional[dict]:
         with self.driver.session() as session:
@@ -410,13 +452,7 @@ class Neo4jGraphStore(GraphStore):
 # 工厂函数
 # ============================================================
 def create_graph_store(backend: str = "json", **kwargs) -> GraphStore:
-    """
-    创建图谱存储实例。
-
-    Args:
-        backend: "json" 或 "neo4j"
-        **kwargs: Neo4j 连接参数 (uri, user, password)
-    """
+    """创建图谱存储实例。"""
     logger.info("创建图谱存储: backend=%s", backend)
     if backend == "neo4j":
         return Neo4jGraphStore(
@@ -431,15 +467,15 @@ def create_graph_store(backend: str = "json", **kwargs) -> GraphStore:
 
 
 # ============================================================
-# 将评估结果写入图谱
+# 将评估结果写入图谱（v2 增强版）
 # ============================================================
 def write_to_graph(paper_result: dict, evaluation: dict, store: GraphStore):
     """
     将经评估器筛选后的论文知识写入图谱。
-    仅写入 decision == "accept" 的论文。
+    v2：支持 PerformanceEvidence 实体和 HasPerformance/PerformanceOn/ComparesTo 关系。
     """
     decision = evaluation.get("decision")
-    logger.info("write_to_graph: decision=%s", decision)
+    logger.info("write_to_graph(v2): decision=%s", decision)
 
     if decision != "accept":
         logger.info("论文未通过评估(decision=%s)，不写入图谱", decision)
@@ -450,36 +486,55 @@ def write_to_graph(paper_result: dict, evaluation: dict, store: GraphStore):
     entities = paper_result.get("entities", [])
     relations = paper_result.get("relations", [])
 
-    # 过滤低置信度实体
-    high_conf_entities = [e for e in entities if e.get("confidence", 0) >= 0.5]
-    low_conf_filtered = len(entities) - len(high_conf_entities)
-    if low_conf_filtered > 0:
-        logger.info("过滤低置信度实体: %d 个(置信度<0.5), 保留 %d 个", low_conf_filtered, len(high_conf_entities))
+    # 过滤低置信度实体（PerformanceEvidence 置信度门槛可略低，因为有数值作锚定）
+    high_conf_entities = []
+    low_conf_filtered = 0
+    for e in entities:
+        conf = e.get("confidence", 0.5) or 0.5
+        if e.get("type") == "PerformanceEvidence":
+            # PerformanceEvidence: 有 objective_value 的即使 confidence 略低也保留
+            if e.get("objective_value") or conf >= 0.4:
+                high_conf_entities.append(e)
+            else:
+                low_conf_filtered += 1
+        elif conf >= 0.5:
+            high_conf_entities.append(e)
+        else:
+            low_conf_filtered += 1
+
+    if low_conf_filtered:
+        logger.info("过滤低置信度实体: %d 个, 保留 %d 个", low_conf_filtered, len(high_conf_entities))
 
     print(f"   📝 写入 {len(high_conf_entities)} 个实体, {len(relations)} 条关系")
+
+    # 统计 PerformanceEvidence
+    pe_count = sum(1 for e in high_conf_entities if e.get("type") == "PerformanceEvidence")
+    if pe_count:
+        print(f"      (含 {pe_count} 条 PerformanceEvidence 性能证据)")
+
     store.save_entities(high_conf_entities, paper_source)
     store.save_relations(relations, paper_source)
 
-    # 更新 SOTA
+    # 更新 SOTA（基于 PerformanceEvidence）
     perf_gains = evaluation.get("gain_vector", {}).get("performance", [])
     sota_updated = 0
     for g in perf_gains:
-        if g.get("improvement_pct") is not None and g["improvement_pct"] > 0:
+        if g.get("type") == "improvement" and g.get("improvement_pct", 0) > 0:
+            benchmark = g.get("benchmark_instance", g.get("benchmark", ""))
             store.update_sota(
-                benchmark=g["benchmark"],
-                algorithm=g.get("new_algorithm", ""),
-                makespan=g.get("new_makespan", 0),
+                benchmark=benchmark,
+                algorithm=g.get("algorithm", g.get("new_algorithm", "")),
+                makespan=int(g.get("objective_value", g.get("new_makespan", 0))),
                 paper_source=paper_source,
             )
             sota_updated += 1
-            print(f"   🏆 SOTA更新: {g['benchmark']} → {g['new_algorithm']} (makespan={g['new_makespan']})")
-    if sota_updated == 0:
-        logger.info("无SOTA更新(无性能超越记录)")
+            print(f"   🏆 SOTA更新: {benchmark} → "
+                  f"{g.get('algorithm', g.get('new_algorithm', ''))} "
+                  f"(value={g.get('objective_value', g.get('new_makespan', '?'))})")
 
-    # 跨界孵化：创建 TechReserve 节点和 PotentialMigrateTo 边
+    # 跨界孵化
     cd = evaluation.get("cross_domain_potential")
     if cd and cd.get("applicable") and cd.get("potential", 0) >= 0.6:
-        logger.info("跨界孵化写入: Potential=%.2f, 创建TechReserve节点和PotentialMigrateTo边", cd["potential"])
         for e in entities:
             if e.get("type") == "Algorithm":
                 tech_reserve = dict(e)
@@ -490,7 +545,6 @@ def write_to_graph(paper_result: dict, evaluation: dict, store: GraphStore):
                 tech_reserve["T_score"] = cd.get("T", 0)
                 store.save_entities([tech_reserve], paper_source)
 
-                # 创建 PotentialMigrateTo 边
                 for prob_e in entities:
                     if prob_e.get("type") == "Problem":
                         migrate_rel = {
@@ -500,12 +554,8 @@ def write_to_graph(paper_result: dict, evaluation: dict, store: GraphStore):
                             "potential_score": cd["potential"],
                         }
                         store.save_relations([migrate_rel], paper_source)
-    else:
-        logger.debug("无跨界孵化写入(cd=%s)", cd)
 
     print("   ✅ 图谱写入完成")
-    logger.info("图谱写入完成: entities=%d, relations=%d, sota_updated=%d",
-                len(high_conf_entities), len(relations), sota_updated)
 
 
 # ============================================================
@@ -515,7 +565,7 @@ def main():
     import argparse
     import sys
 
-    parser = argparse.ArgumentParser(description="图谱存储")
+    parser = argparse.ArgumentParser(description="图谱存储 (v2 证据化版本)")
     parser.add_argument("extracted", help="scheduler_extract 输出的 JSON 文件")
     parser.add_argument("evaluation", help="gain_evaluator 输出的 JSON 文件")
     parser.add_argument("-b", "--backend", default="json", choices=["json", "neo4j"])
@@ -539,7 +589,6 @@ def main():
 
     write_to_graph(paper_result, evaluation, store)
 
-    # 导出 Mermaid 可视化
     if isinstance(store, JSONGraphStore):
         mermaid = store.export_mermaid()
         mermaid_path = Path("kb/graph.mmd")

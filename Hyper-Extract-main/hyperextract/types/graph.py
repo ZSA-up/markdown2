@@ -314,16 +314,50 @@ class AutoGraph(
 
         # Two-stage mode: initialize extractors
         self.prompt_template = ChatPromptTemplate.from_template(self.node_prompt)
-        self.node_extractor = (
-            self.prompt_template
-            | self.llm_client.with_structured_output(self.node_list_schema)
-        )
-
         self.edge_prompt_template = ChatPromptTemplate.from_template(self.edge_prompt)
-        self.edge_extractor = (
-            self.edge_prompt_template
-            | self.llm_client.with_structured_output(self.edge_list_schema)
-        )
+
+        # 百炼兼容：不支持 with_structured_output / json_schema
+        if getattr(self.llm_client, "_he_provider", None) == "bailian":
+            from langchain_core.output_parsers import PydanticOutputParser
+            from langchain_core.prompts import SystemMessagePromptTemplate
+            from langchain_core.runnables import RunnableLambda
+
+            # node extractor
+            _node_parser = PydanticOutputParser(pydantic_object=self.node_list_schema)
+            _node_fmt = SystemMessagePromptTemplate.from_template(
+                _node_parser.get_format_instructions(), template_format="jinja2"
+            )
+            _node_prompt_template = ChatPromptTemplate.from_messages(
+                [_node_fmt] + list(self.prompt_template.messages)
+            )
+            self.node_extractor = (
+                _node_prompt_template
+                | self.llm_client
+                | RunnableLambda(lambda msg: _node_parser.parse(msg.content))
+            )
+
+            # edge extractor
+            _edge_parser = PydanticOutputParser(pydantic_object=self.edge_list_schema)
+            _edge_fmt = SystemMessagePromptTemplate.from_template(
+                _edge_parser.get_format_instructions(), template_format="jinja2"
+            )
+            _edge_prompt_template = ChatPromptTemplate.from_messages(
+                [_edge_fmt] + list(self.edge_prompt_template.messages)
+            )
+            self.edge_extractor = (
+                _edge_prompt_template
+                | self.llm_client
+                | RunnableLambda(lambda msg: _edge_parser.parse(msg.content))
+            )
+        else:
+            self.node_extractor = (
+                self.prompt_template
+                | self.llm_client.with_structured_output(self.node_list_schema)
+            )
+            self.edge_extractor = (
+                self.edge_prompt_template
+                | self.llm_client.with_structured_output(self.edge_list_schema)
+            )
 
     def _default_prompt(self) -> str:
         """Returns the default prompt for one-stage graph extraction."""
